@@ -230,6 +230,21 @@ const REBRANDED: Record<string, string> = {
   // same photo as KX-30
   "ball-valves/multi-port-valve/3-4-5.png":
     KX + "3-4-5-Way%20Ball%20Valves/series-30.png",
+  "ball-valves/cyrogenic/3-piece.jpg":
+    KX + "Cryogenic%20Ball%20Valves/3-piece.jpg",
+  "ball-valves/cyrogenic/84c.jpg":
+    KX + "Cryogenic%20Ball%20Valves/84c.jpg",
+  "ball-valves/cyrogenic/c1.jpg":
+    KX + "Cryogenic%20Ball%20Valves/c1.jpg",
+  "ball-valves/cyrogenic/cd3d-50.jpg":
+    KX + "Cryogenic%20Ball%20Valves/cd3d-50.jpg",
+  "ball-valves/cyrogenic/CG3D-10.jpg":
+    KX + "Cryogenic%20Ball%20Valves/CG3D-10.jpg",
+  "ball-valves/cyrogenic/series-89c.jpg":
+    KX + "Cryogenic%20Ball%20Valves/series-89c.jpg",
+  // same photo as KX-30M
+  "ball-valves/meta-seat/multi-port.jpg":
+    KX + "3-4-5-Way%20Ball%20Valves/series-30m.jpg",
 };
 
 /** Returns the rebranded Kronox photo for an old MARS-era image URL, or the

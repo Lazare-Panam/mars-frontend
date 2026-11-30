@@ -177,7 +177,7 @@ export const CATEGORIES = [
     description:
       "Cryogenic ball valves for liquefied gas and low-temperature service down to -196°C.",
     image:
-      "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/c1.jpg",
+      "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/c1.jpg",
     href: "/products/cryogenic-ball-valves",
   },
   {
@@ -195,7 +195,7 @@ export const CATEGORIES = [
     description:
       "Metal-to-metal sealing for high temperature and abrasive severe service applications.",
     image:
-      "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/meta-seat/multi-port.jpg",
+      "https://pblol2.blob.core.windows.net/kronox/products/3-4-5-Way%20Ball%20Valves/series-30m.jpg",
     href: "/products/metal-seated-ball-valves",
   },
   {

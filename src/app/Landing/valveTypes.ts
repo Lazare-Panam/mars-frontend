@@ -79,7 +79,7 @@ export const VALVE_TYPES = [
     line: "Abrasive and high-temperature service",
     href: "/products/metal-seated-ball-valves",
     products: [
-      { name: "Metal Seated Multi-Port Ball Valve", href: `/products/metal-seated-ball-valves/metal-seated-multi-port-ball-valve`, image: `${IMG}/meta-seat/multi-port.jpg` },
+      { name: "Metal Seated Multi-Port Ball Valve", href: `/products/metal-seated-ball-valves/metal-seated-multi-port-ball-valve`, image: "https://pblol2.blob.core.windows.net/kronox/products/3-4-5-Way%20Ball%20Valves/series-30m.jpg" },
       { name: "Metal Seated 3-Piece Ball Valve", href: `/products/metal-seated-ball-valves/metal-seated-three-piece-ball-valve`, image: `${IMG}/meta-seat/3-p.jpg` },
       { name: "Metal Seated High Pressure Ball Valve", href: `/products/metal-seated-ball-valves/metal-seated-high-pressure-ball-valve`, image: `${IMG}/meta-seat/hp.jpg` },
       { name: "Metal Seated Flanged Ball Valve", href: `/products/metal-seated-ball-valves/metal-seated-flanged-ball-valve`, image: `${IMG}/meta-seat/flanged-ball.jpg` },

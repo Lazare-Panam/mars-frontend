@@ -707,8 +707,8 @@ SERIES_FAMILIES.push({
 });
 
 // Cryogenic ball valves: a new category. Sub-types are Flanged (KX-CG9) and
-// 3-piece. The cryogenic photos live on the ball-valves/cyrogenic/ blob path.
-const CRYO_IMG = "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/c1.jpg";
+// 3-piece. The cryogenic photos live in kronox/products/Cryogenic Ball Valves.
+const CRYO_IMG = "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/c1.jpg";
 const CRYO = "/products/cryogenic-ball-valves";
 
 SERIES_FAMILIES.push({
@@ -734,7 +734,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "3-Piece",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/84c.jpg",
+      image: "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/84c.jpg",
       specs: [
         ["Design", "3-piece cryogenic ball valve"],
         ["Port", "Full port"],
@@ -776,7 +776,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-94C-10/KX-20/KX-30/40",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/3-piece.jpg",
+      image: "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/3-piece.jpg",
       specs: [
         ["Design", "2-piece cryogenic flanged ball valve"],
         ["Port", "Full port"],
@@ -838,7 +838,7 @@ SERIES_FAMILIES.push({
   series: [
     {
       name: "KX-84C-10/KX-20/30",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/84c.jpg",
+      image: "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/84c.jpg",
       imageAlt: "Kronox KX-84C cryogenic three-piece ball valve with extended bonnet",
       specs: [
         ["Design", "3-piece cryogenic ball valve"],
@@ -855,7 +855,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-89C-10/KX-20/KX-30/60",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/series-89c.jpg",
+      image: "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/series-89c.jpg",
       imageAlt: "Kronox KX-89C cryogenic three-piece ball valve with extended bonnet",
       specs: [
         ["Design", "3-piece cryogenic ball valve"],
@@ -873,7 +873,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-CG3D-10/KX-20/30",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/CG3D-10.jpg",
+      image: "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/CG3D-10.jpg",
       imageAlt: "Kronox KX-CG3D cryogenic three-piece ball valve, ISO 5211 direct mount",
       specs: [
         ["Design", "3-piece cryogenic ball valve"],
@@ -891,7 +891,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-CG3D-50",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/cyrogenic/cd3d-50.jpg",
+      image: "https://pblol2.blob.core.windows.net/kronox/products/Cryogenic%20Ball%20Valves/cd3d-50.jpg",
       specs: [
         ["Design", "3-piece cryogenic flanged ball valve"],
         ["Port", "Full port"],
