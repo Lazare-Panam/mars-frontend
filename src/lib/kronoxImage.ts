@@ -213,6 +213,23 @@ const REBRANDED: Record<string, string> = {
   // same photo as KX-38
   "ball-valves/multi-port-valve/3-way-multi.jpg":
     KX + "3-Way%20Multi-Port%20Ball%20Valves/series-38.jpg",
+  "mars series images/three-four-five-way-ball-valve/series-30.png":
+    KX + "3-4-5-Way%20Ball%20Valves/series-30.png",
+  "mars series images/three-four-five-way-ball-valve/series-30m.jpg":
+    KX + "3-4-5-Way%20Ball%20Valves/series-30m.jpg",
+  "mars series images/three-four-five-way-ball-valve/series-33.png":
+    KX + "3-4-5-Way%20Ball%20Valves/series-33.png",
+  "mars series images/three-four-five-way-ball-valve/series-36.jpg":
+    KX + "3-4-5-Way%20Ball%20Valves/series-36.jpg",
+  "mars series images/three-four-five-way-ball-valve/series-f35.jpg":
+    KX + "3-4-5-Way%20Ball%20Valves/series-f35.jpg",
+  "mars series images/three-four-five-way-ball-valve/series-f51.jpg":
+    KX + "3-4-5-Way%20Ball%20Valves/series-f51.jpg",
+  "mars series images/three-four-five-way-ball-valve/series-f52.jpg":
+    KX + "3-4-5-Way%20Ball%20Valves/series-f52.jpg",
+  // same photo as KX-30
+  "ball-valves/multi-port-valve/3-4-5.png":
+    KX + "3-4-5-Way%20Ball%20Valves/series-30.png",
 };
 
 /** Returns the rebranded Kronox photo for an old MARS-era image URL, or the

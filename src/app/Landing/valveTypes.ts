@@ -55,7 +55,7 @@ export const VALVE_TYPES = [
     href: "/products/multi-port-ball-valves",
     products: [
       { name: "3-Way Multi-Port Ball Valve", href: `/products/multi-port-ball-valves/three-way-multi-port-ball-valve`, image: "https://pblol2.blob.core.windows.net/kronox/products/3-Way%20Multi-Port%20Ball%20Valves/series-38.jpg" },
-      { name: "3/4/5-Way Ball Valve", href: `/products/multi-port-ball-valves/three-four-five-way-ball-valve`, image: `${IMG}/multi-port-valve/3-4-5.png` },
+      { name: "3/4/5-Way Ball Valve", href: `/products/multi-port-ball-valves/three-four-five-way-ball-valve`, image: "https://pblol2.blob.core.windows.net/kronox/products/3-4-5-Way%20Ball%20Valves/series-30.png" },
       { name: "Diverter Ball Valve", href: `/products/multi-port-ball-valves/diverter-ball-valve`, image: `${IMG}/multi-port-valve/diverter.png` },
     ],
     image: "https://pblol2.blob.core.windows.net/kronox/products/3-Way%20Multi-Port%20Ball%20Valves/series-38.jpg",
