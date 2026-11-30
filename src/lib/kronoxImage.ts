@@ -202,6 +202,17 @@ const REBRANDED: Record<string, string> = {
     KX + "Fire%20Safe%20Ball%20Valves/series-90.png",
   "mars series images/fire-safe-ball-valves/series-91d.png":
     KX + "Fire%20Safe%20Ball%20Valves/series-91d.png",
+  "mars series images/three-way-multi-port-ball-valve/series-38.jpg":
+    KX + "3-Way%20Multi-Port%20Ball%20Valves/series-38.jpg",
+  "mars series images/three-way-multi-port-ball-valve/series-39.png":
+    KX + "3-Way%20Multi-Port%20Ball%20Valves/series-39.png",
+  "mars series images/three-way-multi-port-ball-valve/series-f36-40.jpg":
+    KX + "3-Way%20Multi-Port%20Ball%20Valves/series-f36-40.jpg",
+  "mars series images/three-way-multi-port-ball-valve/series-f36-60.jpg":
+    KX + "3-Way%20Multi-Port%20Ball%20Valves/series-f36-60.jpg",
+  // same photo as KX-38
+  "ball-valves/multi-port-valve/3-way-multi.jpg":
+    KX + "3-Way%20Multi-Port%20Ball%20Valves/series-38.jpg",
 };
 
 /** Returns the rebranded Kronox photo for an old MARS-era image URL, or the

@@ -186,7 +186,7 @@ export const CATEGORIES = [
     description:
       "Three and four-way multi-port ball valves for flow diversion and mixing applications.",
     image:
-      "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/multi-port-valve/3-way-multi.jpg",
+      "https://pblol2.blob.core.windows.net/kronox/products/3-Way%20Multi-Port%20Ball%20Valves/series-38.jpg",
     href: "/products/multi-port-ball-valves",
   },
   {
