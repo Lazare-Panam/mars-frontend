@@ -1,21 +1,29 @@
 "use client";
 
-import {
-  Box,
-  Container,
-  Typography,
-  Divider,
-  Grid,
-  useTheme,
-} from "@mui/material";
+import Image from "next/image";
 import Link from "next/link";
+import { Box, Container, Typography } from "@mui/material";
 import EngineeringOutlinedIcon from "@mui/icons-material/EngineeringOutlined";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import SellOutlinedIcon from "@mui/icons-material/SellOutlined";
 import HandshakeOutlinedIcon from "@mui/icons-material/HandshakeOutlined";
+import BusinessOutlinedIcon from "@mui/icons-material/BusinessOutlined";
+import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { KRONOX, LIGHT_BANNER } from "@/theme/brand";
 import Reveal from "@/Common/Reveal";
 import CtaBand from "@/Common/CtaBand";
+
+const KX = "https://pblol2.blob.core.windows.net/kronox/products/";
+const WIDE = 1200;
+const SERIF = "Georgia, 'Times New Roman', serif";
+
+// Hero collage: three genuine (rebranded) Kronox photos.
+const HERO_PHOTOS = [
+  { src: KX + "One-piece-ball-valves/series-10-10.png", alt: "Kronox KX-10-10 one-piece ball valve" },
+  { src: KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png", alt: "Kronox KX-77 three-piece ball valve" },
+  { src: KX + "Fire%20Safe%20Ball%20Valves/series-90.png", alt: "Kronox KX-90 fire-safe flanged ball valve" },
+];
 
 const VALUES = [
   {
@@ -43,375 +51,282 @@ const VALUES = [
 // Who's who: the names people confuse.
 const ENTITIES = [
   {
+    icon: BusinessOutlinedIcon,
     role: "The company",
     name: "Valvenok Ltd",
     detail: "The UK company behind the Kronox Valves brand.",
   },
   {
+    icon: WorkspacePremiumOutlinedIcon,
     role: "The brand",
     name: "Kronox Valves",
     detail: "The ball valve range we design and manufacture: specifications, prices, datasheets and quotes.",
   },
 ];
 
-export default function AboutUsPage() {
-  const theme = useTheme();
-  const INK = theme.palette.text.primary;
-  const RUST = theme.palette.text.secondary;
-  const PAPER = theme.palette.background.default;
-  const ACCENT = theme.palette.primary.main;
-  const LINE = theme.palette.divider;
+const RANGES = [
+  { label: "One-piece", href: "/products/one-piece-ball-valves" },
+  { label: "Two-piece", href: "/products/two-piece-ball-valves" },
+  { label: "Three-piece", href: "/products/three-piece-ball-valves" },
+  { label: "Flanged", href: "/products/flanged-ball-valves" },
+  { label: "Multi-port", href: "/products/multi-port-ball-valves" },
+  { label: "Sanitary", href: "/products/sanitary-ball-valves" },
+  { label: "Fire-safe", href: "/products/fire-safe-ball-valves" },
+  { label: "V-port", href: "/products/v-port-ball-valves" },
+];
 
+const R = ({ size = "0.6em" }: { size?: string }) => (
+  <Box component="sup" sx={{ fontSize: size }}>
+    ®
+  </Box>
+);
+
+const eyebrow = {
+  color: "primary.main",
+  fontSize: "0.72rem",
+  fontWeight: 700,
+  letterSpacing: "0.18em",
+  textTransform: "uppercase",
+} as const;
+
+const storyText = {
+  fontFamily: SERIF,
+  fontSize: { xs: "1rem", md: "1.08rem" },
+  lineHeight: 1.9,
+  color: KRONOX.text,
+  textTransform: "none",
+} as const;
+
+function PhotoCard({ src, alt, sx }: { src: string; alt: string; sx: object }) {
   return (
-    <Box sx={{ bgcolor: PAPER }}>
-      {/* HERO */}
-      <Box
-        sx={{
-          ...LIGHT_BANNER,
-          py: { xs: 8, md: 12 },
-        }}
-      >
+    <Box
+      sx={{
+        position: "absolute",
+        borderRadius: "18px",
+        bgcolor: "#fff",
+        border: "5px solid #fff",
+        boxShadow: "0 22px 50px rgba(58,61,66,0.18)",
+        overflow: "hidden",
+        transition: "transform 0.3s ease",
+        "&:hover": { transform: "translateY(-6px) rotate(0deg)" },
+        ...sx,
+      }}
+    >
+      <Image src={src} alt={alt} fill sizes="(max-width: 900px) 45vw, 240px" style={{ objectFit: "contain", padding: "8%" }} />
+    </Box>
+  );
+}
 
-        <Container
-          maxWidth="lg"
-          sx={{
-            position: "relative",
-          }}
-        >
-          <Reveal>
-            <Typography
-              sx={{
-                color: "primary.main",
-                fontSize: "0.72rem",
-                fontWeight: 700,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-                mb: 2,
-              }}
-            >
-              About Kronox Valves
-            </Typography>
+export default function AboutUsPage() {
+  return (
+    <Box sx={{ bgcolor: "#fff" }}>
+      {/* HERO: headline left, photo collage right */}
+      <Box sx={{ ...LIGHT_BANNER, py: { xs: 7, md: 9 } }}>
+        <Container maxWidth={false} sx={{ maxWidth: WIDE, position: "relative" }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" }, gap: { xs: 5, md: 6 }, alignItems: "center" }}>
+            <Reveal>
+              <Typography sx={{ ...eyebrow, mb: 2 }}>About Kronox Valves</Typography>
+              <Typography
+                component="h1"
+                sx={{
+                  color: KRONOX.text,
+                  fontWeight: 800,
+                  fontSize: { xs: "2.3rem", md: "3.5rem" },
+                  lineHeight: 1.05,
+                  letterSpacing: "-0.01em",
+                  maxWidth: 640,
+                }}
+              >
+                Genuine Kronox<R size="0.45em" /> ball valves,
+                <br />
+                UK stock &amp; delivery
+              </Typography>
+              <Typography sx={{ color: KRONOX.steel, fontSize: { xs: "0.98rem", md: "1.08rem" }, mt: 2.5, maxWidth: 540, lineHeight: 1.65 }}>
+                Kronox Valves designs and manufactures industrial ball valves — the Kronox brand of
+                Valvenok Ltd — supplied from UK stock across the United Kingdom.
+              </Typography>
+              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1, mt: 3.5 }}>
+                {["UK stock", "Full documentation", "Prices online"].map((c) => (
+                  <Box
+                    key={c}
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 0.75,
+                      px: 1.5,
+                      py: 0.6,
+                      borderRadius: "999px",
+                      bgcolor: "#fff",
+                      border: `1px solid ${KRONOX.line}`,
+                      fontSize: "0.82rem",
+                      fontWeight: 700,
+                      color: KRONOX.steelDeep,
+                    }}
+                  >
+                    <VerifiedIcon sx={{ fontSize: 15, color: "primary.main" }} />
+                    {c}
+                  </Box>
+                ))}
+              </Box>
+            </Reveal>
 
-            <Typography
-              component="h1"
-              sx={{
-                color: KRONOX.text,
-                fontWeight: 700,
-                fontSize: { xs: "2.4rem", md: "4rem" },
-                lineHeight: 1.05,
-                letterSpacing: "-0.01em",
-                maxWidth: 780,
-              }}
-            >
-              Genuine Kronox
-              <Box component="sup" sx={{ fontSize: "0.45em" }}>
-                ®
-              </Box>{" "}
-              ball valves,
-              <br />
-              UK stock &amp; delivery
-            </Typography>
-
-            <Typography
-              sx={{
-                color: KRONOX.steel,
-                fontSize: { xs: "0.95rem", md: "1.05rem" },
-                mt: 2.5,
-                maxWidth: 560,
-                lineHeight: 1.6,
-              }}
-            >
-              Kronox Valves designs and manufactures industrial ball valves —
-              the Kronox brand of Valvenok Ltd — supplied from UK stock across
-              the United Kingdom.
-            </Typography>
-          </Reveal>
+            <Reveal>
+              <Box sx={{ position: "relative", mx: "auto", width: "100%", maxWidth: { xs: 360, md: 460 }, aspectRatio: "1.05 / 1" }}>
+                <PhotoCard {...HERO_PHOTOS[0]} sx={{ left: 0, top: "6%", width: "48%", aspectRatio: "1 / 1", transform: "rotate(-5deg)" }} />
+                <PhotoCard {...HERO_PHOTOS[2]} sx={{ right: 0, top: 0, width: "46%", aspectRatio: "1 / 1", transform: "rotate(4deg)" }} />
+                <PhotoCard {...HERO_PHOTOS[1]} sx={{ left: "24%", bottom: 0, width: "54%", aspectRatio: "1 / 1", zIndex: 2 }} />
+              </Box>
+            </Reveal>
+          </Box>
         </Container>
       </Box>
 
-      <Divider sx={{ borderColor: LINE }} />
+      {/* OUR STORY + WHO'S WHO */}
+      <Container maxWidth={false} sx={{ maxWidth: WIDE, py: { xs: 7, md: 10 } }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1.25fr 1fr" }, gap: { xs: 5, md: 8 }, alignItems: "center" }}>
+          <Reveal>
+            <Typography sx={{ ...eyebrow, mb: 1.5 }}>Our story</Typography>
+            <Typography component="h2" sx={{ color: KRONOX.text, fontWeight: 800, fontSize: { xs: "1.7rem", md: "2.2rem" }, lineHeight: 1.15, mb: 3 }}>
+              The industrial ball valve brand of Valvenok Ltd
+            </Typography>
+            <Typography sx={{ ...storyText, mb: 2.5 }}>
+              Kronox Valves is the industrial ball valve brand of Valvenok Ltd. We design and
+              manufacture the Kronox range, and this website is where we publish it: specifications,
+              prices for standard items, datasheets and quotes.
+            </Typography>
+            <Typography sx={storyText}>
+              That standard starts with Kronox<R /> — our own industrial ball valve range, designed and
+              manufactured to recognised international standards. We supply genuine Kronox valves from
+              UK stock with full documentation and a manufacturer&apos;s warranty.
+            </Typography>
+          </Reveal>
 
-      {/* OUR STORY (white band under the banner, full-bleed) */}
-      <Container maxWidth="md" sx={{ py: { xs: 8, md: 12 }, bgcolor: "#fff", boxShadow: "0 0 0 100vmax #fff", clipPath: "inset(0 -100vmax)" }}>
-        <Reveal>
-        <Box
-          sx={{
-            border: `1px solid ${LINE}`,
-            bgcolor: theme.palette.background.paper,
-            px: { xs: 3, md: 8 },
-            py: { xs: 5, md: 7 },
-            position: "relative",
-            transition: "box-shadow 0.3s ease",
-            "&:hover": { boxShadow: "0 20px 48px rgba(0,0,0,0.08)" },
-          }}
-        >
-          <Box
-            sx={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: 32,
-              height: 32,
-              borderTop: `3px solid ${ACCENT}`,
-              borderLeft: `3px solid ${ACCENT}`,
-            }}
-          />
-          <Box
-            sx={{
-              position: "absolute",
-              bottom: 0,
-              right: 0,
-              width: 32,
-              height: 32,
-              borderBottom: `3px solid ${ACCENT}`,
-              borderRight: `3px solid ${ACCENT}`,
-            }}
-          />
-
-          <Typography
-            sx={{
-              fontSize: "0.7rem",
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: ACCENT,
-              mb: 4,
-            }}
-          >
-            Our Story
-          </Typography>
-
-          <Typography
-            sx={{
-              fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: { xs: "1rem", md: "1.1rem" },
-              lineHeight: 1.9,
-              color: INK,
-              mb: 3,
-            }}
-          >
-            Kronox Valves is the industrial ball valve brand of Valvenok Ltd. We
-            design and manufacture the Kronox range, and this website is where we
-            publish it: specifications, prices for standard items, datasheets and
-            quotes.
-          </Typography>
-
-          <Typography
-            sx={{
-              fontFamily: "Georgia, 'Times New Roman', serif",
-              fontSize: { xs: "1rem", md: "1.1rem" },
-              lineHeight: 1.9,
-              color: INK,
-              mb: 0,
-            }}
-          >
-            That standard starts with Kronox
-            <Box component="sup" sx={{ fontSize: "0.6em" }}>
-              ®
-            </Box>{" "}
-            — our own industrial ball valve range, designed and manufactured to
-            recognised international standards. We supply genuine Kronox valves
-            from UK stock with full documentation and a manufacturer&apos;s
-            warranty.
-          </Typography>
-
-          <Box
-            component="dl"
-            sx={{
-              mt: 5,
-              mb: 0,
-              borderTop: `1px solid ${LINE}`,
-              display: "grid",
-              gridTemplateColumns: { xs: "1fr", sm: "180px 1fr" },
-            }}
-          >
-            {ENTITIES.map((entity) => (
-              <Box key={entity.role} sx={{ display: "contents" }}>
-                <Typography
-                  component="dt"
+          <Box sx={{ display: "grid", gap: 2.5 }}>
+            {ENTITIES.map(({ icon: Icon, role, name, detail }) => (
+              <Reveal key={role}>
+                <Box
                   sx={{
-                    pt: 2.5,
-                    pb: { xs: 0, sm: 2.5 },
-                    borderBottom: { xs: "none", sm: `1px solid ${LINE}` },
-                    fontSize: "0.7rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    color: ACCENT,
+                    display: "flex",
+                    gap: 2.5,
+                    alignItems: "flex-start",
+                    p: 3,
+                    borderRadius: "14px",
+                    border: `1px solid ${KRONOX.line}`,
+                    bgcolor: "#fff",
+                    boxShadow: "0 10px 28px rgba(58,61,66,0.06)",
+                    borderLeft: "5px solid",
+                    borderLeftColor: "primary.main",
                   }}
                 >
-                  {entity.role}
-                </Typography>
-                <Box
-                  component="dd"
-                  sx={{ m: 0, pt: { xs: 0.5, sm: 2.5 }, pb: 2.5, borderBottom: `1px solid ${LINE}` }}
-                >
-                  <Typography sx={{ fontWeight: 700, color: INK }}>{entity.name}</Typography>
-                  <Typography sx={{ color: RUST, fontSize: "0.95rem", lineHeight: 1.6 }}>
-                    {entity.detail}
-                  </Typography>
+                  <Box sx={{ width: 48, height: 48, flexShrink: 0, borderRadius: "12px", bgcolor: KRONOX.redTint, color: "primary.main", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Icon />
+                  </Box>
+                  <Box>
+                    <Typography sx={{ ...eyebrow, fontSize: "0.68rem", mb: 0.5 }}>{role}</Typography>
+                    <Typography sx={{ fontWeight: 800, color: KRONOX.text, fontSize: "1.1rem" }}>{name}</Typography>
+                    <Typography sx={{ color: KRONOX.steel, fontSize: "0.92rem", lineHeight: 1.6, mt: 0.5 }}>{detail}</Typography>
+                  </Box>
                 </Box>
-              </Box>
+              </Reveal>
             ))}
           </Box>
         </Box>
-        </Reveal>
       </Container>
 
-      <Divider sx={{ borderColor: LINE }} />
-
-      {/* VALUES GRID */}
-      <Box sx={{ bgcolor: PAPER, py: { xs: 8, md: 12 } }}>
-        <Container maxWidth="lg">
+      {/* VALUES */}
+      <Box sx={{ bgcolor: KRONOX.mist, py: { xs: 7, md: 10 } }}>
+        <Container maxWidth={false} sx={{ maxWidth: WIDE }}>
           <Reveal>
-            <Typography
-              sx={{
-                color: RUST,
-                fontSize: "0.7rem",
-                fontWeight: 700,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                textAlign: "center",
-                mb: 1.5,
-              }}
-            >
-              What Drives Us
-            </Typography>
-            <Typography
-              component="h2"
-              sx={{
-                color: INK,
-                fontFamily: "Georgia, 'Times New Roman', serif",
-                fontWeight: 700,
-                fontSize: { xs: "1.6rem", md: "2rem" },
-                textAlign: "center",
-                mb: { xs: 5, md: 7 },
-              }}
-            >
-              Our Values
-            </Typography>
+            <Box sx={{ textAlign: "center", mb: { xs: 4, md: 6 } }}>
+              <Typography sx={{ ...eyebrow, mb: 1.5 }}>What drives us</Typography>
+              <Typography component="h2" sx={{ color: KRONOX.text, fontWeight: 800, fontSize: { xs: "1.7rem", md: "2.2rem" } }}>
+                Our values
+              </Typography>
+            </Box>
           </Reveal>
-
-          <Grid container spacing={3}>
-            {VALUES.map((value, i) => {
-              const Icon = value.icon;
-              return (
-                <Grid size={{ xs: 12, sm: 6 }} key={value.title}>
-                  <Reveal delay={i * 100}>
-                    <Box
-                      sx={{
-                        height: "100%",
-                        border: `1px solid ${LINE}`,
-                        bgcolor: theme.palette.background.paper,
-                        p: { xs: 3, md: 4 },
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 2,
-                        transition: "border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease",
-                        "&:hover": {
-                          borderColor: ACCENT,
-                          transform: "translateY(-4px)",
-                          boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
-                        },
-                        "&:hover .value-icon": { transform: "scale(1.1) rotate(-6deg)" },
-                      }}
-                    >
-                      <Icon
-                        className="value-icon"
-                        sx={{ color: ACCENT, fontSize: 30, transition: "transform 0.25s ease", width: "fit-content" }}
-                      />
-                      <Typography
-                        sx={{
-                          fontWeight: 700,
-                          fontSize: "1.05rem",
-                          color: INK,
-                        }}
-                      >
-                        {value.title}
-                      </Typography>
-                      <Typography
-                        sx={{ fontSize: "0.92rem", color: RUST, lineHeight: 1.7 }}
-                      >
-                        {value.body}
-                      </Typography>
-                    </Box>
-                  </Reveal>
-                </Grid>
-              );
-            })}
-          </Grid>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", md: "repeat(4, 1fr)" }, gap: 2.5 }}>
+            {VALUES.map(({ icon: Icon, title, body }, i) => (
+              <Reveal key={title} delay={i * 80}>
+                <Box
+                  sx={{
+                    height: "100%",
+                    p: 3,
+                    borderRadius: "14px",
+                    bgcolor: "#fff",
+                    border: `1px solid ${KRONOX.line}`,
+                    position: "relative",
+                    transition: "border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease",
+                    "&:hover": { borderColor: "primary.main", transform: "translateY(-4px)", boxShadow: "0 16px 32px rgba(58,61,66,0.10)" },
+                  }}
+                >
+                  <Typography sx={{ position: "absolute", top: 18, right: 20, fontWeight: 800, fontSize: "1.6rem", color: KRONOX.redTint }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </Typography>
+                  <Box sx={{ width: 48, height: 48, borderRadius: "12px", bgcolor: KRONOX.redTint, color: "primary.main", display: "flex", alignItems: "center", justifyContent: "center", mb: 2 }}>
+                    <Icon />
+                  </Box>
+                  <Typography sx={{ fontWeight: 800, color: KRONOX.text, mb: 1 }}>{title}</Typography>
+                  <Typography sx={{ color: KRONOX.steel, fontSize: "0.92rem", lineHeight: 1.65 }}>{body}</Typography>
+                </Box>
+              </Reveal>
+            ))}
+          </Box>
         </Container>
       </Box>
 
-      <Divider sx={{ borderColor: LINE }} />
-
-      {/* BRAND HERITAGE */}
-      <Box sx={{ bgcolor: PAPER, py: { xs: 8, md: 12 } }}>
-        <Container maxWidth="md">
+      {/* THE HOME OF KRONOX + RANGES */}
+      <Box sx={{ bgcolor: "#FBEBEC", py: { xs: 7, md: 10 }, borderTop: `1px solid ${KRONOX.line}`, borderBottom: `1px solid ${KRONOX.line}` }}>
+        <Container maxWidth={false} sx={{ maxWidth: 860, textAlign: "center" }}>
           <Reveal>
-            <Typography
-              sx={{
-                color: RUST,
-                fontSize: "0.7rem",
-                fontWeight: 700,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                textAlign: "center",
-                mb: 1.5,
-              }}
-            >
-              Our Brand
+            <Typography sx={{ ...eyebrow, mb: 1.5 }}>Our brand</Typography>
+            <Typography component="h2" sx={{ color: KRONOX.text, fontWeight: 800, fontSize: { xs: "1.7rem", md: "2.2rem" }, mb: 2.5 }}>
+              The home of Kronox<R size="0.55em" />
             </Typography>
-            <Typography
-              component="h2"
-              sx={{
-                color: INK,
-                fontFamily: "Georgia, 'Times New Roman', serif",
-                fontWeight: 700,
-                fontSize: { xs: "1.6rem", md: "2rem" },
-                textAlign: "center",
-                mb: { xs: 3, md: 4 },
-              }}
-            >
-              The Home of Kronox
-              <Box component="sup" sx={{ fontSize: "0.55em" }}>
-                ®
-              </Box>
-            </Typography>
-
-            <Typography
-              sx={{
-                fontFamily: "Georgia, 'Times New Roman', serif",
-                fontSize: { xs: "1rem", md: "1.1rem" },
-                lineHeight: 1.9,
-                color: INK,
-                textAlign: "center",
-                maxWidth: 640,
-                mx: "auto",
-              }}
-            >
-              Kronox
-              <Box component="sup" sx={{ fontSize: "0.6em" }}>
-                ®
-              </Box>{" "}
-              is our own industrial ball valve range, designed and manufactured
-              to recognised international standards. When you buy Kronox
-              <Box component="sup" sx={{ fontSize: "0.6em" }}>
-                ®
-              </Box>{" "}
-              from us you get genuine Kronox valves from UK stock with full
-              documentation and a manufacturer&apos;s warranty. For help choosing
-              a series,{" "}
-              <Link href="/contact" style={{ color: ACCENT }}>
+            <Typography sx={{ ...storyText, maxWidth: 680, mx: "auto" }}>
+              Kronox<R /> is our own industrial ball valve range, designed and manufactured to recognised
+              international standards. When you buy Kronox<R /> from us you get genuine Kronox valves from
+              UK stock with full documentation and a manufacturer&apos;s warranty. For help choosing a
+              series,{" "}
+              <Link href="/contact" style={{ color: KRONOX.red, fontWeight: 700 }}>
                 get in touch with our team
               </Link>
               .
             </Typography>
+            <Typography sx={{ color: KRONOX.steelDeep, fontWeight: 700, fontSize: "0.9rem", mt: 5, mb: 2 }}>
+              Explore the Kronox ranges
+            </Typography>
+            <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1.25 }}>
+              {RANGES.map((r) => (
+                <Box
+                  key={r.href}
+                  component={Link}
+                  href={r.href}
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.75,
+                    px: 2,
+                    py: 1,
+                    borderRadius: "999px",
+                    bgcolor: "#fff",
+                    border: `1px solid ${KRONOX.line}`,
+                    color: KRONOX.text,
+                    fontWeight: 700,
+                    fontSize: "0.9rem",
+                    textDecoration: "none",
+                    transition: "border-color 0.15s ease, color 0.15s ease, transform 0.15s ease",
+                    "&:hover": { borderColor: "primary.main", color: "primary.main", transform: "translateY(-2px)" },
+                    "&:hover svg": { transform: "translateX(2px)" },
+                  }}
+                >
+                  {r.label}
+                  <ArrowForwardIcon sx={{ fontSize: 16, transition: "transform 0.15s ease" }} />
+                </Box>
+              ))}
+            </Box>
           </Reveal>
         </Container>
       </Box>
-
-      <Divider sx={{ borderColor: LINE }} />
 
       <CtaBand
         title="Want to work with us?"
