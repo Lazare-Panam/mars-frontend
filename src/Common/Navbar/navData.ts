@@ -282,7 +282,7 @@ export const LEFT_NAV: NavItem[] = [
       // },
     ],
   },
-  { label: "Kronox Brand", href: "/mars-brand" },
+  { label: "Kronox Brand", href: "/kronox-brand" },
   { label: "Applications", href: "/applications" },
   { label: "News", href: "/news" },
   // Certifications hidden for now.

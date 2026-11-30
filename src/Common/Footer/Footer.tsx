@@ -13,7 +13,7 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; href: string; n
     heading: "Company",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Kronox Brand", href: "/mars-brand" },
+      { label: "Kronox Brand", href: "/kronox-brand" },
       { label: "News", href: "/news" },
     ],
   },

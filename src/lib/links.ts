@@ -1,7 +1,7 @@
 // Single source of truth for shared external asset URLs.
 
 // Scanned image of our Kronox letter of authorisation ("trust certificate"),
-// linked/shown from the homepage, about and mars-brand pages.
+// linked/shown from the homepage, about and kronox-brand pages.
 //
 // NOTE: the blob filename is misspelled ("Trust-Certfilicate.jpeg"). The file
 // lives in Azure Blob Storage, not this repo, so it must be renamed there first

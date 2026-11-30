@@ -10,7 +10,7 @@ const ACCREDITATIONS = [
     src: "https://pblol2.blob.core.windows.net/kronox/logos/kronox-logo-v6-light.png",
     alt: "Kronox Valves logo",
     caption: "The Kronox brand",
-    href: "/mars-brand",
+    href: "/kronox-brand",
     w: 130,
     h: 130,
   },

@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // send old /series part-number links to the new pages (308).
   async redirects() {
     return [
+      // The brand page moved from /mars-brand to /kronox-brand.
+      { source: "/mars-brand", destination: "/kronox-brand", permanent: true },
       {
         source: "/series/:id/variants/V:rest([0-9A-Z][^/]*)",
         destination: "/series/:id/variants/KX-:rest",
