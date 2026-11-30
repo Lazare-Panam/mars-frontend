@@ -126,7 +126,7 @@ export const SEARCH_INDEX: SearchItem[] = [
   {
     name: "V-port control ball valves",
     href: "/products/v-port-ball-valves",
-    image: `${IMG}/v-port/77v.png`,
+    image: "https://pblol2.blob.core.windows.net/kronox/products/High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
     group: "Range",
     keywords: "modulating control throttling",
   },

@@ -198,6 +198,20 @@ const REBRANDED: Record<string, string> = {
     KX + "Fire%20Safe%20Ball%20Valves/series-90.png",
   "ball-valves/v-port/91dv.png":
     KX + "Fire%20Safe%20Ball%20Valves/series-91d.png",
+  "mars series images/v-port-ball-valves/series-77v.png":
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+  "mars series images/v-port-ball-valves/series-83v.png":
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png",
+  "mars series images/v-port-ball-valves/series-88v.png":
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-88.png",
+  "mars series images/v-port-ball-valves/series-90v.png":
+    KX + "Fire%20Safe%20Ball%20Valves/series-90.png",
+  "mars series images/v-port-ball-valves/series-90dv.png":
+    KX + "By%20Series/series-90d.jpg",
+  "mars series images/v-port-ball-valves/series-91dv.png":
+    KX + "Fire%20Safe%20Ball%20Valves/series-91d.png",
+  "mars series images/v-port-ball-valves/series-99v.png":
+    KX + "By%20Series/series-99.png",
   "mars series images/fire-safe-ball-valves/series-90.png":
     KX + "Fire%20Safe%20Ball%20Valves/series-90.png",
   "mars series images/fire-safe-ball-valves/series-91d.png":
