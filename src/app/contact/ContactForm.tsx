@@ -260,7 +260,6 @@ export default function ContactForm() {
                   px: 3.5,
                   py: 1.4,
                   borderRadius: '10px',
-                  textTransform: 'none',
                   fontWeight: 700,
                   fontSize: '1rem',
                   boxShadow: '0 10px 24px rgba(224,57,62,0.28)',

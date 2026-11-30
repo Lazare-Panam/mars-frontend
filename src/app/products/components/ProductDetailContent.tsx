@@ -106,7 +106,6 @@ export default function ProductDetailContent({ id }: Props) {
                   color: "#fff",
                   fontWeight: 700,
                   borderRadius: "10px",
-                  textTransform: "none",
                   px: 3.5,
                   py: 1.4,
                   boxShadow: "none",

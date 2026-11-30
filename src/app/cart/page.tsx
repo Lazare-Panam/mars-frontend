@@ -155,9 +155,18 @@ export default function CartPage() {
                     variant="outlined"
                     sx={{
                       p: 2,
-                      display: "flex",
+                      // phones: photo + details on top, quantity / total / delete underneath;
+                      // desktop: one row, as before
+                      display: "grid",
+                      gridTemplateColumns: { xs: "72px 1fr auto auto", sm: "88px 1fr auto 90px auto" },
+                      gridTemplateAreas: {
+                        xs: '"img info info info" "line line line line" "qty qty total del"',
+                        sm: '"img info qty total del"',
+                      },
                       alignItems: "center",
-                      gap: 2,
+                      columnGap: 2,
+                      rowGap: 1.5,
+                      borderRadius: "12px",
                       borderColor: "divider",
                       transition: "background-color 0.2s ease",
                       "&:hover": {
@@ -167,9 +176,10 @@ export default function CartPage() {
                   >
                     <Box
                       sx={{
+                        gridArea: "img",
                         position: "relative",
-                        width: 88,
-                        height: 88,
+                        width: { xs: 72, sm: 88 },
+                        height: { xs: 72, sm: 88 },
                         flexShrink: 0,
                         borderRadius: 1.5,
                         overflow: "hidden",
@@ -184,7 +194,10 @@ export default function CartPage() {
                       />
                     </Box>
 
-                    <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                    {/* phones: one full-width line between the details and the quantity row */}
+                    <Box sx={{ gridArea: "line", display: { xs: "block", sm: "none" }, height: "1px", bgcolor: "divider" }} />
+
+                    <Box sx={{ gridArea: "info", minWidth: 0 }}>
                       <Typography
                         variant="subtitle1"
                         noWrap
@@ -192,8 +205,8 @@ export default function CartPage() {
                       >
                         {item.productDescription}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
-                        {`SKU: ${item.productId}`}
+                      <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere", lineHeight: 1.45 }}>
+                        {`SKU: ${item.productId.toUpperCase()}`}
                       </Typography>
                       {item.unitPrice > 0 ? (
                         <Typography
@@ -228,6 +241,7 @@ export default function CartPage() {
 
                     <Box
                       sx={{
+                        gridArea: "qty",
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
@@ -288,7 +302,15 @@ export default function CartPage() {
                     </Box>
 
                     <Typography
-                      sx={{ width: 90, textAlign: "right", fontWeight: 700 }}
+                      sx={{
+                        gridArea: "total",
+                        textAlign: "right",
+                        fontWeight: 800,
+                        fontSize: { xs: "1.05rem", sm: "1rem" },
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "flex-end",
+                      }}
                     >
                       {item.unitPrice > 0
                         ? `£${(item.unitPrice * item.quantity).toFixed(2)}`
@@ -298,6 +320,8 @@ export default function CartPage() {
                     <IconButton
                       onClick={() => removeItem(item.productId)}
                       sx={{
+                        gridArea: "del",
+                        justifySelf: "end",
                         color: "text.secondary",
                         transition: "color 0.2s ease, transform 0.2s ease",
                         "&:hover": {
@@ -426,7 +450,7 @@ export default function CartPage() {
                 <Typography
                   variant="caption"
                   color="text.secondary"
-                  className="no-capitalize"
+                 
                   sx={{ display: "block", textAlign: "center", mt: 1 }}
                 >
                   Your saved cart is kept under My Account, where you can

@@ -179,7 +179,7 @@ export default function ContactCTA() {
                 Email
               </Typography>
               <Typography
-                className="no-capitalize"
+                className="email"
                 sx={{ color: "text.secondary", fontSize: "0.9rem" }}
               >
                 sales@kronoxvalve.com
@@ -318,7 +318,6 @@ export default function ContactCTA() {
                   fontWeight: 700,
                   borderRadius: "2px",
                   py: 1.3,
-                  textTransform: "none",
                   fontSize: "0.95rem",
                   transition: "background-color 0.2s ease, transform 0.2s ease",
                   "&:hover": { bgcolor: "primary.dark", transform: "translateY(-2px)" },

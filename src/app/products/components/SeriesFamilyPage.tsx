@@ -123,7 +123,7 @@ function SeriesCard({ s, title, quoteOnly }: { s: FamilySeries; title: string; q
         )}
       </Box>
       <Box sx={{ p: 2.75, display: "flex", flexDirection: "column", flexGrow: 1 }}>
-        <Typography sx={{ fontWeight: 800, fontSize: "1.15rem" }} className="no-capitalize">
+        <Typography sx={{ fontWeight: 800, fontSize: "1.15rem" }}>
           {seriesTitle}
         </Typography>
         {tags.length > 0 && (
@@ -140,7 +140,7 @@ function SeriesCard({ s, title, quoteOnly }: { s: FamilySeries; title: string; q
             {specs.map(([k, v], i) => (
               <Box key={k} sx={{ display: "flex", justifyContent: "space-between", gap: 2, py: 0.85, borderTop: i === 0 ? "none" : "1px solid rgba(58,61,66,0.06)" }}>
                 <Typography sx={{ fontSize: "0.85rem", color: "text.secondary", flexShrink: 0 }}>{k}</Typography>
-                <Typography sx={{ fontSize: "0.85rem", fontWeight: 700, textAlign: "right" }} className="no-capitalize">{v}</Typography>
+                <Typography sx={{ fontSize: "0.85rem", fontWeight: 700, textAlign: "right" }}>{v}</Typography>
               </Box>
             ))}
           </Box>
@@ -199,7 +199,7 @@ export default function SeriesFamilyPage({ family }: { family: SeriesFamily }) {
                   key={`${v}-${l}`}
                   sx={{ pr: 3, mr: 3, minWidth: { xs: "40%", md: 0 }, borderRight: { md: i < arr.length - 1 ? "1px solid rgba(110,113,117,0.28)" : "none" } }}
                 >
-                  <Typography sx={{ fontWeight: 800, fontSize: { xs: "1.2rem", md: "1.4rem" }, lineHeight: 1.1 }} className="no-capitalize">{v}</Typography>
+                  <Typography sx={{ fontWeight: 800, fontSize: { xs: "1.2rem", md: "1.4rem" }, lineHeight: 1.1 }}>{v}</Typography>
                   <Typography sx={{ color: KRONOX.steel, fontSize: "0.8rem", mt: 0.25 }}>{l}</Typography>
                 </Box>
               ))}
@@ -260,7 +260,7 @@ export default function SeriesFamilyPage({ family }: { family: SeriesFamily }) {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={s.image} alt={s.imageAlt ?? ""} style={{ width: "100%", height: i === 0 ? "75%" : "70%", objectFit: "contain" }} />
-                  <Typography sx={{ mt: 1, fontWeight: 800, fontSize: "0.9rem", color: "text.primary" }} className="no-capitalize">
+                  <Typography sx={{ mt: 1, fontWeight: 800, fontSize: "0.9rem", color: "text.primary" }}>
                     {splitName(s.name).title}
                   </Typography>
                 </Box>
@@ -384,12 +384,12 @@ export default function SeriesFamilyPage({ family }: { family: SeriesFamily }) {
             <tbody>
               {comparisonRows(family).map((r) => (
                 <Box component="tr" key={r.series}>
-                  <td className="no-capitalize">{r.series}</td>
-                  <td className="no-capitalize">{r.port}</td>
-                  <td className="no-capitalize">{r.pressure}</td>
-                  <td className="no-capitalize">{r.mounting}</td>
+                  <td>{r.series}</td>
+                  <td>{r.port}</td>
+                  <td>{r.pressure}</td>
+                  <td>{r.mounting}</td>
                   <td
-                    className="no-capitalize"
+                   
                     style={r.fireSafe !== "—" ? { color: "#B8262C", fontWeight: 700 } : undefined}
                   >
                     {r.fireSafe}

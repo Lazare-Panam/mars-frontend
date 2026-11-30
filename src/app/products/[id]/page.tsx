@@ -164,7 +164,7 @@ export default async function ProductCatalogPage({ params }: Props) {
             "& a": { color: "primary.main", fontWeight: 600 },
           }}
         >
-          <Typography className="no-capitalize">
+          <Typography>
             Used in:{" "}
             {usedIn.map((industry, i) => (
               <span key={industry.id}>

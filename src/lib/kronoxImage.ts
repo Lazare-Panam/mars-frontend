@@ -245,6 +245,15 @@ const REBRANDED: Record<string, string> = {
   // same photo as KX-30M
   "ball-valves/meta-seat/multi-port.jpg":
     KX + "3-4-5-Way%20Ball%20Valves/series-30m.jpg",
+  "mars series images/diverter-ball-valve/series-83d.png":
+    KX + "Diverter%20Ball%20Valves/series-83d.png",
+  "mars series images/diverter-ball-valve/series-88d.png":
+    KX + "Diverter%20Ball%20Valves/series-88d.png",
+  "mars series images/diverter-ball-valve/series-f89d.jpg":
+    KX + "Diverter%20Ball%20Valves/series-f89d.jpg",
+  // same photo as KX-83D
+  "ball-valves/multi-port-valve/diverter.png":
+    KX + "Diverter%20Ball%20Valves/series-83d.png",
 };
 
 /** Returns the rebranded Kronox photo for an old MARS-era image URL, or the

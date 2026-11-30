@@ -6,7 +6,6 @@ import {
   TextField,
   Button,
   Typography,
-  Paper,
   Alert,
   CircularProgress,
   Grid,
@@ -14,7 +13,6 @@ import {
   MenuItem,
   FormControlLabel,
   Checkbox,
-  Divider,
 } from '@mui/material';
 import {
   useSubmitCreditApplication,
@@ -22,6 +20,46 @@ import {
 } from '@/api/useSubmitCreditApplication';
 import Reveal from '@/Common/Reveal';
 import MagneticWrap from '@/Common/MagneticWrap';
+import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
+import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
+import CreditScoreOutlinedIcon from '@mui/icons-material/CreditScoreOutlined';
+import DrawOutlinedIcon from '@mui/icons-material/DrawOutlined';
+import type { SvgIconComponent } from '@mui/icons-material';
+import { KRONOX } from '@/theme/brand';
+
+// One numbered step card of the form.
+function FormSection({ n, title, subtitle, Icon, children }: {
+  n: number; title: string; subtitle: string; Icon: SvgIconComponent; children: React.ReactNode;
+}) {
+  return (
+    <Box
+      component="section"
+      sx={{
+        bgcolor: '#fff',
+        borderRadius: '14px',
+        border: `1px solid ${KRONOX.line}`,
+        boxShadow: '0 10px 28px rgba(58,61,66,0.06)',
+        p: { xs: 2.5, md: 4 },
+        transition: 'border-color 0.2s ease',
+        '&:focus-within': { borderColor: 'primary.main' },
+      }}
+    >
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 3 }}>
+        <Box sx={{ position: 'relative', width: 48, height: 48, flexShrink: 0, borderRadius: '12px', bgcolor: KRONOX.redTint, color: 'primary.main', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon />
+          <Box sx={{ position: 'absolute', top: -8, right: -8, width: 22, height: 22, borderRadius: '50%', bgcolor: 'primary.main', color: '#fff', fontSize: '0.72rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff' }}>
+            {n}
+          </Box>
+        </Box>
+        <Box>
+          <Typography component="h3" sx={{ fontWeight: 800, fontSize: '1.1rem', color: KRONOX.text }}>{title}</Typography>
+          <Typography sx={{ color: KRONOX.steel, fontSize: '0.88rem' }}>{subtitle}</Typography>
+        </Box>
+      </Box>
+      {children}
+    </Box>
+  );
+}
 
 interface CreditFormData {
   registrationNumber: string;
@@ -85,16 +123,12 @@ const initialFormState: CreditFormData = {
 const fieldSx = {
   '& .MuiOutlinedInput-root': {
     transition: 'box-shadow 0.2s ease',
+    borderRadius: '10px',
+    bgcolor: '#FAFAFB',
   },
   '& .MuiOutlinedInput-root.Mui-focused': {
     boxShadow: '0 0 0 4px rgba(224,57,62,0.12)',
   },
-};
-
-const sectionHeadingSx = {
-  fontWeight: 700,
-  fontSize: '1.1rem',
-  mb: 0.5,
 };
 
 type FieldErrors = Partial<Record<keyof CreditFormData, string>>;
@@ -229,25 +263,13 @@ export default function CreditApplicationForm() {
   };
 
   return (
-    <Paper
-      elevation={0}
-      sx={{
-        width: '100%',
-        maxWidth: 900,
-        p: { xs: 4, md: 6 },
-        border: '1px solid',
-        borderColor: 'primary.light',
-        borderRadius: 2,
-      }}
-    >
-      <Reveal>
-        <Typography variant="h5" component="h2" sx={{ fontWeight: 'bold' }} gutterBottom>
-          Credit line application
-        </Typography>
-        <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
-          Complete the form below and our team will review your application and be in touch.
-        </Typography>
-      </Reveal>
+    <Box sx={{ width: '100%' }}>
+      <Typography component="h2" sx={{ fontWeight: 800, fontSize: { xs: '1.4rem', md: '1.6rem' }, color: 'text.primary' }}>
+        Credit line application
+      </Typography>
+      <Typography color="text.secondary" sx={{ mt: 0.5, mb: 3 }}>
+        Complete the four steps below and our team will review your application and be in touch.
+      </Typography>
 
       <Grow in={isSuccess} unmountOnExit>
         <Alert severity="success" sx={{ mb: 3 }} onClose={reset}>
@@ -262,14 +284,10 @@ export default function CreditApplicationForm() {
 
       <Reveal delay={150}>
         <Box component="form" id="credit-application" onSubmit={handleSubmit} noValidate>
-          <Grid container spacing={3}>
+          <Box sx={{ display: 'grid', gap: 3 }}>
             {/* 1. Company Details */}
-            <Grid size={12}>
-              <Typography component="h3" sx={sectionHeadingSx}>
-                Company details
-              </Typography>
-              <Divider />
-            </Grid>
+            <FormSection n={1} title="Company details" subtitle="About your business" Icon={BusinessOutlinedIcon}>
+            <Grid container spacing={2.5}>
             <Grid size={{ xs: 12, md: 6 }}>
               <TextField fullWidth label="Company name" value={formData.companyName}
                 onChange={handleChange('companyName')} error={!!errors.companyName}
@@ -313,13 +331,11 @@ export default function CreditApplicationForm() {
                 onChange={handleChange('employees')} disabled={isPending} sx={fieldSx} />
             </Grid>
 
-            {/* 2. Primary Contact */}
-            <Grid size={12}>
-              <Typography component="h3" sx={{ ...sectionHeadingSx, mt: 2 }}>
-                Primary contact
-              </Typography>
-              <Divider />
             </Grid>
+            </FormSection>
+            {/* 2. Primary Contact */}
+            <FormSection n={2} title="Primary contact" subtitle="Who we should talk to" Icon={PersonOutlineIcon}>
+            <Grid container spacing={2.5}>
             <Grid size={{ xs: 12, md: 6 }}>
               <TextField fullWidth label="Contact name" value={formData.contactName}
                 onChange={handleChange('contactName')} error={!!errors.contactName}
@@ -341,13 +357,11 @@ export default function CreditApplicationForm() {
                 helperText={errors.phone} disabled={isPending} sx={fieldSx} />
             </Grid>
 
-            {/* 3. Credit Request */}
-            <Grid size={12}>
-              <Typography component="h3" sx={{ ...sectionHeadingSx, mt: 2 }}>
-                Credit request
-              </Typography>
-              <Divider />
             </Grid>
+            </FormSection>
+            {/* 3. Credit Request */}
+            <FormSection n={3} title="Credit request" subtitle="The terms you're looking for" Icon={CreditScoreOutlinedIcon}>
+            <Grid container spacing={2.5}>
             <Grid size={{ xs: 12, md: 4 }}>
               <TextField fullWidth label="Credit limit requested" type="number"
                 value={formData.creditLimitRequested} onChange={handleChange('creditLimitRequested')}
@@ -379,13 +393,11 @@ export default function CreditApplicationForm() {
                 disabled={isPending} sx={fieldSx} />
             </Grid>
 
-            {/* 4. Declaration & Signature */}
-            <Grid size={12}>
-              <Typography component="h3" sx={{ ...sectionHeadingSx, mt: 2 }}>
-                Declaration &amp; signature
-              </Typography>
-              <Divider />
             </Grid>
+            </FormSection>
+            {/* 4. Declaration & Signature */}
+            <FormSection n={4} title="Declaration & signature" subtitle="Sign off the application" Icon={DrawOutlinedIcon}>
+            <Grid container spacing={2.5}>
             <Grid size={{ xs: 12, md: 6 }}>
               <TextField fullWidth label="Signatory name" value={formData.signatoryName}
                 onChange={handleChange('signatoryName')} error={!!errors.signatoryName}
@@ -428,18 +440,24 @@ export default function CreditApplicationForm() {
                   <Button type="submit" variant="contained" color="primary" size="large"
                     fullWidth disabled={isPending}
                     sx={{
-                      py: 1.5,
+                      py: 1.6,
+                      borderRadius: '999px',
+                      fontWeight: 800,
+                      fontSize: '1rem',
+                      boxShadow: '0 10px 24px rgba(224,57,62,0.28)',
                       transition: 'background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
-                      '&:hover': { transform: 'translateY(-2px)' },
+                      '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 14px 28px rgba(224,57,62,0.32)' },
                     }}>
                     {isPending ? <CircularProgress size={24} color="inherit" /> : 'Submit Application'}
                   </Button>
                 </MagneticWrap>
               </Box>
             </Grid>
-          </Grid>
+            </Grid>
+            </FormSection>
+          </Box>
         </Box>
       </Reveal>
-    </Paper>
+    </Box>
   );
 }

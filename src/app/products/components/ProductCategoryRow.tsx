@@ -43,7 +43,8 @@ export default function ProductCategoryRow({
             }
           : {
               display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
+              // phones: small photo left, text right, so the 30-odd rows stay short
+              flexDirection: 'row',
               gap: { xs: 2, md: 3 },
               alignItems: 'flex-start',
             }
@@ -62,15 +63,23 @@ export default function ProductCategoryRow({
           sx={{
             color: 'primary.main',
             fontWeight: 800,
-            fontSize: { xs: '1.15rem', md: '1.35rem' },
+            fontSize: { xs: '1.05rem', md: '1.35rem' },
             lineHeight: 1.2,
-            mb: 1.5,
+            mb: { xs: 0.75, md: 1.5 },
           }}
         >
           {label}
         </Typography>
         <Typography
-          sx={{ color: 'text.secondary', fontSize: '0.9rem', lineHeight: 1.7, mb: 3, flex: card ? 1 : undefined }}
+          sx={{
+            color: 'text.secondary',
+            fontSize: { xs: '0.85rem', md: '0.9rem' },
+            lineHeight: { xs: 1.55, md: 1.7 },
+            mb: { xs: 1.5, md: 3 },
+            flex: card ? 1 : undefined,
+            // phones: keep each row short
+            ...(card ? {} : { display: { xs: '-webkit-box', sm: 'block' }, WebkitLineClamp: { xs: 3, sm: 'unset' }, WebkitBoxOrient: 'vertical', overflow: { xs: 'hidden', sm: 'visible' } }),
+          }}
         >
           {description}
         </Typography>
@@ -104,11 +113,14 @@ export default function ProductCategoryRow({
                 '&:hover img': { transform: 'scale(1.05)' },
               }
             : {
-                flex: { xs: '1 1 auto', sm: '0 0 42%' },
+                flex: { xs: '0 0 104px', sm: '0 0 42%' },
                 order: { xs: 1, sm: 2 },
-                width: '100%',
+                width: { xs: 104, sm: '100%' },
                 position: 'relative',
-                height: { xs: 220, md: 240 },
+                height: { xs: 104, sm: 200, md: 240 },
+                bgcolor: { xs: '#fff', sm: 'transparent' },
+                borderRadius: { xs: '10px', sm: 0 },
+                border: { xs: '1px solid rgba(0,0,0,0.06)', sm: 'none' },
                 display: 'block',
               }
         }
@@ -117,8 +129,8 @@ export default function ProductCategoryRow({
           src={image}
           alt={label}
           fill
-          style={{ objectFit: 'contain', padding: card ? 20 : undefined }}
-          sizes={card ? '(max-width: 900px) 100vw, 380px' : '(max-width: 768px) 100vw, 21vw'}
+          style={{ objectFit: 'contain', padding: card ? 20 : 6 }}
+          sizes={card ? '(max-width: 900px) 100vw, 380px' : '(max-width: 600px) 104px, 21vw'}
         />
       </Box>
     </Box>

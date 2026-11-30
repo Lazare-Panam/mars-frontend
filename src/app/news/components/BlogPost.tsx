@@ -1,5 +1,6 @@
 'use client';
 
+import { withEmails } from '@/lib/emailText';
 import { useState } from 'react';
 import {
   Box,
@@ -72,7 +73,7 @@ function renderInline(text: string) {
   let match: RegExpExecArray | null;
   LINK_PATTERN.lastIndex = 0;
   while ((match = LINK_PATTERN.exec(text))) {
-    if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index));
+    if (match.index > lastIndex) nodes.push(...withEmails(text.slice(lastIndex, match.index), `t${key++}`));
     const [, label, href] = match;
     nodes.push(
       <Link key={key++} href={href} style={{ color: '#E0393E', fontWeight: 600, textDecorationColor: 'rgba(224,57,62,0.4)', textUnderlineOffset: 3 }}>
@@ -81,7 +82,7 @@ function renderInline(text: string) {
     );
     lastIndex = LINK_PATTERN.lastIndex;
   }
-  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
+  if (lastIndex < text.length) nodes.push(...withEmails(text.slice(lastIndex), `t${key++}`));
   return nodes;
 }
 
@@ -92,14 +93,14 @@ function renderBody(body: string) {
       return (
         <Box key={i} sx={{ display: 'flex', gap: 1.5, mb: 1.25 }}>
           <Box sx={{ width: 12, height: 7, bgcolor: 'primary.main', flexShrink: 0, mt: '11px', clipPath: 'polygon(40% 0, 100% 0, 60% 100%, 0 100%)' }} />
-          <Typography className="no-capitalize" variant="body1" sx={{ color: KRONOX.text, lineHeight: 1.8, fontSize: '1.05rem' }}>
+          <Typography variant="body1" sx={{ color: KRONOX.text, lineHeight: 1.8, fontSize: '1.05rem' }}>
             {renderInline(line.replace('• ', ''))}
           </Typography>
         </Box>
       );
     }
     return (
-      <Typography key={i} className="no-capitalize" variant="body1" sx={{ color: '#4A4D52', lineHeight: 1.9, fontSize: '1.05rem', mb: 2.25 }}>
+      <Typography key={i} variant="body1" sx={{ color: '#4A4D52', lineHeight: 1.9, fontSize: '1.05rem', mb: 2.25 }}>
         {renderInline(line)}
       </Typography>
     );
@@ -215,8 +216,8 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
           {/* Article */}
           <Box component="article" sx={{ maxWidth: 760, minWidth: 0 }}>
             <Box sx={{ bgcolor: '#FBEBEC', borderLeft: `4px solid ${KRONOX.red}`, p: { xs: 2.5, md: 3.5 }, mb: 5, borderRadius: '0 6px 6px 0' }}>
-              <Typography className="no-capitalize" sx={{ color: KRONOX.text, fontSize: { xs: '1.1rem', md: '1.22rem' }, lineHeight: 1.7, fontWeight: 500 }}>
-                {blog.excerpt}
+              <Typography sx={{ color: KRONOX.text, fontSize: { xs: '1.1rem', md: '1.22rem' }, lineHeight: 1.7, fontWeight: 500 }}>
+                {withEmails(blog.excerpt, 'ex')}
               </Typography>
             </Box>
 
@@ -240,7 +241,7 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
                       sx={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px', border: `1px solid ${KRONOX.line}`, bgcolor: '#fff' }}
                     />
                     {section.imageCaption && (
-                      <Typography component="figcaption" className="no-capitalize" sx={{ color: KRONOX.steel, mt: 1.25, fontSize: '0.82rem', pl: 1.5, borderLeft: `2px solid ${KRONOX.red}` }}>
+                      <Typography component="figcaption" sx={{ color: KRONOX.steel, mt: 1.25, fontSize: '0.82rem', pl: 1.5, borderLeft: `2px solid ${KRONOX.red}` }}>
                         {section.imageCaption}
                       </Typography>
                     )}
@@ -286,7 +287,7 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
                           </Box>
                         </AccordionSummary>
                         <AccordionDetails sx={{ px: 2.5, pt: 0, pb: 2.5 }}>
-                          <Typography className="no-capitalize" sx={{ color: '#4A4D52', lineHeight: 1.8 }}>
+                          <Typography sx={{ color: '#4A4D52', lineHeight: 1.8 }}>
                             {item.a}
                           </Typography>
                         </AccordionDetails>
@@ -302,7 +303,7 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
               <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, pt: 3, borderTop: `1px solid ${KRONOX.line}` }}>
                 <Typography sx={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.12em', color: KRONOX.steel, mr: 1 }}>TAGS</Typography>
                 {blog.tags.map((t) => (
-                  <Box key={t} component="span" className="no-capitalize" sx={{ fontSize: '0.8rem', fontWeight: 600, color: KRONOX.text, px: 1.5, py: 0.5, borderRadius: '999px', border: `1px solid ${KRONOX.line}`, bgcolor: '#F5F5F6' }}>
+                  <Box key={t} component="span" sx={{ fontSize: '0.8rem', fontWeight: 600, color: KRONOX.text, px: 1.5, py: 0.5, borderRadius: '999px', border: `1px solid ${KRONOX.line}`, bgcolor: '#F5F5F6' }}>
                     {t}
                   </Box>
                 ))}
@@ -335,7 +336,7 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
             <Box sx={{ position: 'relative', overflow: 'hidden', borderRadius: '6px', p: 3, color: '#fff', background: 'linear-gradient(135deg, #E0393E 0%, #C42E33 100%)' }}>
               <Box aria-hidden sx={{ position: 'absolute', top: 0, right: -10, width: 110, height: '100%', bgcolor: 'rgba(255,255,255,0.12)', clipPath: 'polygon(60% 0, 100% 0, 40% 100%, 0 100%)' }} />
               <Typography sx={{ position: 'relative', fontWeight: 800, fontSize: '1.15rem', mb: 0.75 }}>Talk to our team</Typography>
-              <Typography className="no-capitalize" sx={{ position: 'relative', fontSize: '0.88rem', opacity: 0.92, mb: 2.25, lineHeight: 1.6 }}>
+              <Typography sx={{ position: 'relative', fontSize: '0.88rem', opacity: 0.92, mb: 2.25, lineHeight: 1.6 }}>
                 Send your size, pressure and media. We reply with the right series and a price.
               </Typography>
               <Box component={Link} href="/contact#enquiry" sx={{ position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 1, bgcolor: '#fff', color: 'primary.main', fontWeight: 800, py: 1.2, borderRadius: '3px', textDecoration: 'none', mb: 1.5 }}>
@@ -346,7 +347,7 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
                   <PhoneOutlinedIcon sx={{ fontSize: 17 }} /> {phone}
                 </Box>
                 <Box component="a" href={`mailto:${email}`} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, color: '#fff', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}>
-                  <MailOutlineIcon sx={{ fontSize: 17 }} /> {email}
+                  <MailOutlineIcon sx={{ fontSize: 17 }} /> <span className="email">{email}</span>
                 </Box>
               </Box>
             </Box>
@@ -382,7 +383,7 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
               <Typography sx={{ fontWeight: 800, color: KRONOX.text, fontSize: { xs: '1.4rem', md: '1.8rem' }, mb: 1, lineHeight: 1.2 }}>
                 {blog.cta.heading}
               </Typography>
-              <Typography className="no-capitalize" sx={{ color: '#4A4D52', lineHeight: 1.75 }}>
+              <Typography sx={{ color: '#4A4D52', lineHeight: 1.75 }}>
                 {renderInline(blog.cta.body)}
               </Typography>
             </Box>
@@ -393,15 +394,15 @@ export default function BlogPost({ blog, related = [] }: { blog: BlogData; relat
                   component={Link}
                   href="/contact"
                   endIcon={<ArrowForwardIcon />}
-                  sx={{ borderRadius: '3px', px: 3, py: 1.3, fontWeight: 800, textTransform: 'none', width: '100%', boxShadow: '0 10px 24px rgba(224,57,62,0.3)' }}
+                  sx={{ borderRadius: '3px', px: 3, py: 1.3, fontWeight: 800, width: '100%', boxShadow: '0 10px 24px rgba(224,57,62,0.3)' }}
                 >
                   {blog.cta.contactLabel ?? 'Contact our team'}
                 </Button>
               </MagneticWrap>
-              <Button component="a" href={`mailto:${blog.cta.email}`} startIcon={<MailOutlineIcon />} sx={{ borderRadius: '3px', px: 3, py: 1.1, fontWeight: 700, textTransform: 'none', color: KRONOX.text, bgcolor: '#fff', border: `1px solid ${KRONOX.line}`, '&:hover': { borderColor: KRONOX.red, color: KRONOX.red, bgcolor: '#fff' } }}>
-                {blog.cta.email}
+              <Button component="a" href={`mailto:${blog.cta.email}`} startIcon={<MailOutlineIcon />} sx={{ borderRadius: '3px', px: 3, py: 1.1, fontWeight: 700, color: KRONOX.text, bgcolor: '#fff', border: `1px solid ${KRONOX.line}`, '&:hover': { borderColor: KRONOX.red, color: KRONOX.red, bgcolor: '#fff' } }}>
+                <span className="email">{blog.cta.email}</span>
               </Button>
-              <Button component="a" href={`tel:${blog.cta.phone.replace(/\s/g, '')}`} startIcon={<PhoneOutlinedIcon />} sx={{ borderRadius: '3px', px: 3, py: 1.1, fontWeight: 700, textTransform: 'none', color: KRONOX.text, bgcolor: '#fff', border: `1px solid ${KRONOX.line}`, '&:hover': { borderColor: KRONOX.red, color: KRONOX.red, bgcolor: '#fff' } }}>
+              <Button component="a" href={`tel:${blog.cta.phone.replace(/\s/g, '')}`} startIcon={<PhoneOutlinedIcon />} sx={{ borderRadius: '3px', px: 3, py: 1.1, fontWeight: 700, color: KRONOX.text, bgcolor: '#fff', border: `1px solid ${KRONOX.line}`, '&:hover': { borderColor: KRONOX.red, color: KRONOX.red, bgcolor: '#fff' } }}>
                 {blog.cta.phone}
               </Button>
             </Box>

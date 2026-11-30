@@ -274,7 +274,6 @@ export default function Hero() {
               color: KRONOX.steel,
               fontSize: { xs: "1rem", md: "1.08rem", lg: "1.02rem" },
               lineHeight: 1.75,
-              textTransform: "none",
               // On short desktop screens, drop the sentence so the finder fits.
               "@media (min-width: 1200px) and (max-height: 960px)": { display: "none" },
               // Two lines on wide screens.
@@ -303,7 +302,6 @@ export default function Hero() {
                   px: 4,
                   py: 1.5,
                   fontWeight: 700,
-                  textTransform: "none",
                   fontSize: "1rem",
                   borderRadius: "2px",
                   transition: "background-color 0.2s ease, transform 0.2s ease",
@@ -323,7 +321,6 @@ export default function Hero() {
                   px: 4,
                   py: 1.5,
                   fontWeight: 700,
-                  textTransform: "none",
                   fontSize: "1rem",
                   borderRadius: "2px",
                   color: KRONOX.text,

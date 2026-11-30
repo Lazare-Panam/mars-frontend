@@ -33,10 +33,14 @@ export default function NavProgress() {
         doneRef.current = null;
       }
       setLoading(true);
+      // Safety net: never leave the page covered if the navigation doesn't happen.
+      doneRef.current = setTimeout(() => setLoading(false), 8000);
     };
 
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    // Bubble phase (not capture): by then a button inside a card link (e.g. Add
+    // to Cart) has already called preventDefault, so no spinner for it.
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, [pathname]);
 
   // Hide once the new route is active (its own spinner/content takes over).

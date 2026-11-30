@@ -38,15 +38,21 @@ const theme = createTheme({
     MuiCssBaseline: {
       styleOverrides: {
         html: { scrollBehavior: "smooth" },
+        // SITE RULE: every word of visible text starts with a capital letter,
+        // everywhere (headings, body, blog, chips, labels, menus, new sections).
+        // Only what visitors type into form fields is left as typed.
+        body: { textTransform: "capitalize" },
+        // browsers reset buttons to no transform; keep them on the rule too
+        "button, [role='button'], summary": { textTransform: "capitalize" },
+        "input, textarea, select, [contenteditable]": { textTransform: "none" },
+        // the one exception: email addresses stay exactly as written
+        ".email, .email *": { textTransform: "none !important" },
       },
     },
     MuiTypography: {
       styleOverrides: {
         root: {
           textTransform: "capitalize",
-          "&.no-capitalize": {
-            textTransform: "none",
-          },
         },
       },
     },
@@ -54,9 +60,6 @@ const theme = createTheme({
       styleOverrides: {
         label: {
           textTransform: "capitalize",
-          "&.no-capitalize": {
-            textTransform: "none",
-          },
         },
       },
     },

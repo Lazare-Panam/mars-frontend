@@ -12,9 +12,9 @@ export default function ProductRangeSections() {
   return (
     <>
       {/* By Series — collapsible; white bg to contrast the tinted sections around it */}
-      <Box sx={{ bgcolor: '#fff', py: { xs: 6, md: 10 }, px: { xs: 3, md: 8 } }}>
+      <Box sx={{ bgcolor: '#fff', py: { xs: 5, md: 8 }, px: { xs: 3, md: 8 } }}>
         <Box sx={{ maxWidth: '1280px', mx: 'auto' }}>
-          <CollapsibleSection title="Kronox Ball Valves">
+          <CollapsibleSection title="Kronox Ball Valves" subtitle={`${SERIES.length} Series`}>
             <Grid container rowSpacing={{ xs: 6, md: 9 }} columnSpacing={{ xs: 4, md: 8 }}>
               {SERIES.map((s, i) => (
                 <Grid size={{ xs: 12, md: 6 }} key={s.id}>

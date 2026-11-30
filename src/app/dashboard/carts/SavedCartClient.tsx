@@ -114,7 +114,7 @@ export default function SavedCartClient({ categoryBySeries }: Props) {
           <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>
             Your saved cart is empty
           </Typography>
-          <Typography color="text.secondary" className="no-capitalize" sx={{ mb: 3 }}>
+          <Typography color="text.secondary" sx={{ mb: 3 }}>
             Add products to your cart, then click &quot;Save Cart&quot; to keep them here.
           </Typography>
           <Button variant="contained" component={Link} href="/products">

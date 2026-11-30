@@ -99,7 +99,6 @@ function PriceCell({ price, onQuote }: { price?: string; onQuote: () => void }) 
       size="small"
       startIcon={<MailOutlinedIcon sx={{ fontSize: 14 }} />}
       sx={{
-        textTransform: "none",
         fontWeight: 700,
         fontSize: "0.75rem",
         color: BRAND,
@@ -340,7 +339,6 @@ function VariantRow({
               disabled={adding}
               startIcon={<AddShoppingCartOutlinedIcon sx={{ fontSize: 16 }} />}
               sx={{
-                textTransform: "none",
                 fontWeight: 700,
                 fontSize: "0.78rem",
                 borderRadius: "6px",
@@ -359,7 +357,6 @@ function VariantRow({
               component={NextLink}
               href={detailHref}
               sx={{
-                textTransform: "none",
                 fontWeight: 700,
                 fontSize: "0.78rem",
                 borderRadius: "6px",
@@ -459,7 +456,6 @@ function VariantRow({
                     disabled={adding}
                     startIcon={<AddShoppingCartOutlinedIcon sx={{ fontSize: 16 }} />}
                     sx={{
-                      textTransform: "none",
                       fontWeight: 700,
                       borderRadius: "6px",
                       bgcolor: BRAND,
@@ -478,7 +474,6 @@ function VariantRow({
                     href="/contact"
                     onClick={onQuote}
                     sx={{
-                      textTransform: "none",
                       fontWeight: 700,
                       borderRadius: "6px",
                       bgcolor: BRAND,
@@ -600,7 +595,6 @@ function VariantCard({
             disabled={adding}
             startIcon={<AddShoppingCartOutlinedIcon sx={{ fontSize: 16 }} />}
             sx={{
-              textTransform: "none",
               fontWeight: 700,
               fontSize: "0.8rem",
               borderRadius: "6px",
@@ -618,7 +612,6 @@ function VariantCard({
             component={NextLink}
             href={detailHref}
             sx={{
-              textTransform: "none",
               fontWeight: 700,
               fontSize: "0.8rem",
               borderRadius: "6px",

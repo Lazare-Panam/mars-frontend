@@ -5,6 +5,7 @@ import { Box, Typography } from "@mui/material";
 import Image from "next/image";
 import Link from "next/link";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 
@@ -72,20 +73,20 @@ export default function Footer() {
           maxWidth: "1280px",
           mx: "auto",
           px: { xs: 3, md: 8 },
-          py: { xs: 6, md: 8 },
+          py: { xs: 4, md: 8 },
           display: "grid",
           gridTemplateColumns: { xs: "1fr", md: "2fr 1fr 1fr 1fr" },
-          gap: { xs: 5, md: 4 },
+          gap: { xs: 3, md: 4 },
         }}
       >
         {/* brand + contact */}
         <Box>
           <Box
-            sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2.5 }}
+            sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: { xs: 1.5, md: 2.5 } }}
           >
             {/* Full-width wordmark: the logo is wide (about 3.6:1), so a
                 square box shrank it to an unreadable size. */}
-            <Box sx={{ position: "relative", width: 210, height: 58, bgcolor: "#F3F3F3", borderRadius: "2px" }}>
+            <Box sx={{ position: "relative", width: { xs: 160, md: 210 }, height: { xs: 44, md: 58 }, bgcolor: "#F3F3F3", borderRadius: "2px" }}>
               <Image
                 src="https://pblol2.blob.core.windows.net/kronox/favicons/kronox-logo-cropped.svg"
                 alt="Kronox Valves UK logo"
@@ -97,13 +98,13 @@ export default function Footer() {
           </Box>
 
           <Typography
-            sx={{ fontSize: "0.85rem", lineHeight: 1.7, mb: 3, maxWidth: 320 }}
+            sx={{ fontSize: { xs: "0.8rem", md: "0.85rem" }, lineHeight: { xs: 1.55, md: 1.7 }, mb: { xs: 2, md: 3 }, maxWidth: 320 }}
           >
             Manufacturer of genuine Kronox industrial ball valves — UK stock,
             full documentation and fast delivery.
           </Typography>
 
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
+          <Box sx={{ display: "flex", flexDirection: { xs: "row", md: "column" }, flexWrap: "wrap", columnGap: 2.5, rowGap: { xs: 1, md: 1.2 } }}>
             <Box
               sx={{
                 display: "flex",
@@ -116,7 +117,7 @@ export default function Footer() {
                 sx={{ fontSize: 16, color: "#fff" }}
               />
               <Typography
-                className="no-capitalize"
+                className="email"
                 sx={{ fontSize: "0.85rem" }}
               >
                 sales@kronoxvalve.com
@@ -143,6 +144,7 @@ export default function Footer() {
                 alignItems: "flex-start",
                 gap: 1,
                 fontSize: "0.85rem",
+                flexBasis: { xs: "100%", md: "auto" },
               }}
             >
               <LocationOnOutlinedIcon
@@ -151,26 +153,30 @@ export default function Footer() {
               <Typography
                 component="address"
                 sx={{
-                  fontSize: "0.85rem",
+                  fontSize: { xs: "0.78rem", md: "0.85rem" },
                   fontStyle: "normal",
                   lineHeight: 1.6,
+                  "& br": { display: { xs: "none", md: "inline" } },
                 }}
               >
                 {ADDRESS.name}
                 <br />
+                <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>, </Box>
                 {ADDRESS.street}
                 <br />
+                <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>, </Box>
                 {ADDRESS.locality}, {ADDRESS.postcode}
                 <br />
+                <Box component="span" sx={{ display: { xs: "inline", md: "none" } }}>, </Box>
                 {ADDRESS.country}
               </Typography>
             </Box>
           </Box>
         </Box>
 
-        {/* link columns */}
+        {/* link columns (phones: tap-to-open rows below) */}
         {FOOTER_COLUMNS.map((col) => (
-          <Box key={col.heading}>
+          <Box key={col.heading} sx={{ display: { xs: "none", md: "block" } }}>
             <Typography
               sx={{
                 color: "#fff",
@@ -214,6 +220,55 @@ export default function Footer() {
             </Box>
           </Box>
         ))}
+
+        {/* phones: each column folds into a row; tap to show its links */}
+        <Box sx={{ display: { xs: "block", md: "none" }, borderTop: "1px solid rgba(255,255,255,0.25)" }}>
+          {FOOTER_COLUMNS.map((col) => (
+            <Box
+              component="details"
+              key={col.heading}
+              sx={{
+                borderBottom: "1px solid rgba(255,255,255,0.25)",
+                "& summary": { listStyle: "none" },
+                "& summary::-webkit-details-marker": { display: "none" },
+                "&[open] .chev": { transform: "rotate(180deg)" },
+              }}
+            >
+              <Box
+                component="summary"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  py: 1.6,
+                  cursor: "pointer",
+                  color: "#fff",
+                  fontWeight: 700,
+                  fontSize: "0.85rem",
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                }}
+              >
+                {col.heading}
+                <ExpandMoreIcon className="chev" sx={{ fontSize: 20, transition: "transform 0.2s ease" }} />
+              </Box>
+              <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 2, rowGap: 1.2, pb: 2 }}>
+                {col.links.map((link) => (
+                  <Typography
+                    key={link.label}
+                    component={Link}
+                    href={link.href}
+                    target={link.newTab ? "_blank" : undefined}
+                    rel={link.newTab ? "noopener noreferrer" : undefined}
+                    sx={{ fontSize: "0.82rem", color: "rgba(255,255,255,0.9)", textDecoration: "none" }}
+                  >
+                    {link.label}
+                  </Typography>
+                ))}
+              </Box>
+            </Box>
+          ))}
+        </Box>
       </Box>
 
       {/* bottom bar */}
@@ -223,16 +278,16 @@ export default function Footer() {
             maxWidth: "1280px",
             mx: "auto",
             px: { xs: 3, md: 8 },
-            py: 3,
+            py: { xs: 2, md: 3 },
             display: "flex",
             flexDirection: { xs: "column", sm: "row" },
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 2,
+            gap: { xs: 1.25, md: 2 },
           }}
         >
           <Typography
-            sx={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.85)" }}
+            sx={{ fontSize: { xs: "0.72rem", md: "0.8rem" }, color: "rgba(255,255,255,0.85)" }}
           >
             © {new Date().getFullYear()} Kronox Valves All rights reserved.
           </Typography>

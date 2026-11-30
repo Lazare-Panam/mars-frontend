@@ -76,6 +76,8 @@ export default function FAQSection({
       <Box
         aria-hidden
         sx={{
+          // on phones only a corner of it shows, which reads as a stray box
+          display: { xs: "none", md: "block" },
           position: "absolute",
           left: { xs: "-6vw", md: "-2vw" },
           bottom: { xs: "-8vw", md: "-6vw" },
@@ -131,7 +133,7 @@ export default function FAQSection({
             >
               {heading}
             </Typography>
-            <Typography className="no-capitalize" sx={{ color: "text.secondary", fontSize: "1rem", lineHeight: 1.7, mb: 4, maxWidth: 380 }}>
+            <Typography sx={{ color: "text.secondary", fontSize: "1rem", lineHeight: 1.7, mb: 4, maxWidth: 380 }}>
               Straight answers on stock, certification and ordering. If yours
               isn&apos;t here, our team will answer it with specifications.
             </Typography>
@@ -164,7 +166,7 @@ export default function FAQSection({
               <Typography sx={{ position: "relative", fontWeight: 800, fontSize: "1.2rem", mb: 0.75 }}>
                 Still have a question?
               </Typography>
-              <Typography className="no-capitalize" sx={{ position: "relative", fontSize: "0.9rem", opacity: 0.92, mb: 2.5, lineHeight: 1.6 }}>
+              <Typography sx={{ position: "relative", fontSize: "0.9rem", opacity: 0.92, mb: 2.5, lineHeight: 1.6 }}>
                 Send your size, pressure and media. We reply with the right series and a price.
               </Typography>
               <Box sx={{ position: "relative", display: "flex", gap: 1.5, flexWrap: "wrap", alignItems: "center" }}>
@@ -179,7 +181,6 @@ export default function FAQSection({
                     color: "primary.main",
                     fontWeight: 800,
                     borderRadius: "2px",
-                    textTransform: "none",
                     "&:hover": { bgcolor: "#fff", transform: "translateY(-2px)" },
                     transition: "transform 0.2s ease",
                   }}
@@ -286,7 +287,7 @@ export default function FAQSection({
                     </Box>
                   </AccordionSummary>
                   <AccordionDetails sx={{ px: { xs: 2, sm: 2.5 }, pb: 2.75, pt: 0, pl: { xs: 2, sm: "92px" } }}>
-                    <Typography component="div" className="no-capitalize" sx={{ color: "text.secondary", fontSize: "0.93rem", lineHeight: 1.75 }}>
+                    <Typography component="div" sx={{ color: "text.secondary", fontSize: "0.93rem", lineHeight: 1.75 }}>
                       {item.a}
                     </Typography>
                   </AccordionDetails>

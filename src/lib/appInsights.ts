@@ -24,6 +24,9 @@ const appInsights = new ApplicationInsights({
     disableFetchTracking: false,
     disableAjaxTracking: false,
     isCookieUseDisabled: true, // off by default until consent
+    // Browsers are retiring the "unload" event (Chrome logs a permissions-policy
+    // violation for it). Flush on pagehide / visibilitychange instead.
+    disablePageUnloadEvents: ["unload"],
   },
 });
 

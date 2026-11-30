@@ -106,7 +106,6 @@ export default function ContactPrompt() {
             sx={{
               py: 1.3,
               fontWeight: 700,
-              textTransform: "none",
               borderRadius: "4px",
             }}
           >
@@ -116,7 +115,7 @@ export default function ContactPrompt() {
             variant="text"
             fullWidth
             onClick={() => setOpen(false)}
-            sx={{ textTransform: "none", color: "text.secondary" }}
+            sx={{ color: "text.secondary" }}
           >
             Keep browsing
           </Button>

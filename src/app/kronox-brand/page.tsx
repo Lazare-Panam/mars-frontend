@@ -55,7 +55,6 @@ const noticeText = {
   lineHeight: 1.9,
   color: KRONOX.text,
   mb: 2.5,
-  textTransform: "none",
 } as const;
 
 export default function KronoxBrandPage() {
@@ -280,7 +279,7 @@ export default function KronoxBrandPage() {
                   <Box sx={{ mt: 4, pt: 3, borderTop: `1px solid ${KRONOX.line}`, display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
                       <VerifiedIcon sx={{ color: "primary.main", fontSize: 22 }} />
-                      <Typography sx={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "1.05rem", color: KRONOX.text, textTransform: "none" }}>
+                      <Typography sx={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "1.05rem", color: KRONOX.text }}>
                         Imitation can copy the valve. It can never copy the soul behind it.
                       </Typography>
                     </Box>

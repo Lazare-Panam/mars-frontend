@@ -89,7 +89,7 @@ export default function VariantDetailClient({
         <Button
           component={NextLink}
           href={`/products/${id}/${productId}/variants`}
-          sx={{ textTransform: "none", fontWeight: 700, color: BRAND }}
+          sx={{ fontWeight: 700, color: BRAND }}
         >
           Back to all models
         </Button>
@@ -298,7 +298,6 @@ export default function VariantDetailClient({
                     mt: 3,
                     py: 1.5,
                     bgcolor: BRAND,
-                    textTransform: "none",
                     fontWeight: 700,
                     fontSize: "0.95rem",
                     borderRadius: "8px",
@@ -320,7 +319,6 @@ export default function VariantDetailClient({
                     mt: 3,
                     py: 1.5,
                     bgcolor: BRAND,
-                    textTransform: "none",
                     fontWeight: 700,
                     fontSize: "0.95rem",
                     borderRadius: "8px",

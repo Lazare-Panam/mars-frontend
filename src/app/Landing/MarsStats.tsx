@@ -192,7 +192,7 @@ export default function MarsStats() {
                 color: "#fff",
               }}
             >
-              THE Kronox BRAND
+              THE KRONOX BRAND
             </Typography>
           </Box>
 

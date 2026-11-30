@@ -1,5 +1,6 @@
 "use client";
 
+import { withEmails } from "@/lib/emailText";
 import { useMemo, useState } from "react";
 import { Box, Container, Typography } from "@mui/material";
 import Link from "next/link";
@@ -96,7 +97,7 @@ export default function NewsPage() {
             </Box>
             <Typography
               component="h1"
-              className="no-capitalize"
+             
               sx={{ fontWeight: 800, color: KRONOX.text, lineHeight: 1.08, letterSpacing: "-0.02em", fontSize: { xs: "2.4rem", md: "3.6rem" }, maxWidth: 680 }}
             >
               News &amp; technical{" "}
@@ -104,7 +105,7 @@ export default function NewsPage() {
                 guides
               </Box>
             </Typography>
-            <Typography className="no-capitalize" sx={{ color: KRONOX.steel, mt: 2, maxWidth: 560, lineHeight: 1.75, fontSize: "1.05rem" }}>
+            <Typography sx={{ color: KRONOX.steel, mt: 2, maxWidth: 560, lineHeight: 1.75, fontSize: "1.05rem" }}>
               Stock updates, company news and practical guides to choosing, specifying and buying industrial ball valves.
             </Typography>
             <Box sx={{ display: "flex", gap: { xs: 3, md: 5 }, mt: 4 }}>
@@ -163,8 +164,8 @@ export default function NewsPage() {
                 <Typography component="h2" sx={{ fontWeight: 800, color: KRONOX.text, lineHeight: 1.15, fontSize: { xs: "1.6rem", md: "2.1rem" } }}>
                   {featured.title}
                 </Typography>
-                <Typography className="no-capitalize" sx={{ color: KRONOX.steel, lineHeight: 1.75 }}>
-                  {featured.excerpt}
+                <Typography sx={{ color: KRONOX.steel, lineHeight: 1.75 }}>
+                  {withEmails(featured.excerpt, 'fx')}
                 </Typography>
                 <Meta blog={featured} />
                 <Box
@@ -262,7 +263,7 @@ export default function NewsPage() {
                     {blog.title}
                   </Typography>
                   <Typography
-                    className="no-capitalize"
+                   
                     sx={{
                       color: KRONOX.steel,
                       fontSize: "0.88rem",
@@ -273,7 +274,7 @@ export default function NewsPage() {
                       overflow: "hidden",
                     }}
                   >
-                    {blog.excerpt}
+                    {withEmails(blog.excerpt, 'bx')}
                   </Typography>
                   <Box
                     className="card-cta"
@@ -307,7 +308,7 @@ export default function NewsPage() {
           <Box aria-hidden sx={{ position: "absolute", top: 0, right: 120, width: 140, height: "100%", bgcolor: "rgba(255,255,255,0.1)", clipPath: "polygon(60% 0, 100% 0, 40% 100%, 0 100%)" }} />
           <Box sx={{ position: "relative" }}>
             <Typography sx={{ fontWeight: 800, fontSize: { xs: "1.4rem", md: "1.8rem" } }}>Need help choosing a valve?</Typography>
-            <Typography className="no-capitalize" sx={{ opacity: 0.92, mt: 0.75 }}>
+            <Typography sx={{ opacity: 0.92, mt: 0.75 }}>
               Send your size, pressure and media and we&apos;ll reply with the right Kronox series and a price.
             </Typography>
           </Box>

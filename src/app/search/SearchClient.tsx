@@ -178,7 +178,7 @@ export default function SearchClient({ q }: { q: string }) {
               <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
                 <Typography sx={{ fontWeight: 800, fontSize: "1.1rem" }}>Filters</Typography>
                 {activeChips.length > 0 && (
-                  <Button onClick={clearAll} size="small" sx={{ textTransform: "none", color: "primary.main", fontWeight: 700, minWidth: 0, p: 0 }}>
+                  <Button onClick={clearAll} size="small" sx={{ color: "primary.main", fontWeight: 700, minWidth: 0, p: 0 }}>
                     Clear all
                   </Button>
                 )}
@@ -238,7 +238,7 @@ export default function SearchClient({ q }: { q: string }) {
                                   size="small"
                                   sx={{ p: 0.25, color: "rgba(58,61,66,0.3)", "&.Mui-checked": { color: "primary.main" } }}
                                 />
-                                <Typography className="no-capitalize" sx={{ flex: 1, fontSize: "0.9rem", fontWeight: checked ? 700 : 400, color: checked ? "text.primary" : "text.secondary" }}>
+                                <Typography sx={{ flex: 1, fontSize: "0.9rem", fontWeight: checked ? 700 : 400, color: checked ? "text.primary" : "text.secondary" }}>
                                   {value}
                                 </Typography>
                                 <Typography sx={{ fontSize: "0.78rem", color: "text.disabled" }}>{count}</Typography>
@@ -249,7 +249,7 @@ export default function SearchClient({ q }: { q: string }) {
                             <Button
                               onClick={() => setShowAll((s) => ({ ...s, [g.name]: !expanded }))}
                               size="small"
-                              sx={{ alignSelf: "flex-start", textTransform: "none", color: "primary.main", fontWeight: 700, fontSize: "0.8rem", mt: 0.25, minWidth: 0, px: 0.5 }}
+                              sx={{ alignSelf: "flex-start", color: "primary.main", fontWeight: 700, fontSize: "0.8rem", mt: 0.25, minWidth: 0, px: 0.5 }}
                             >
                               {expanded ? "Show less" : `Show all (${g.values.length})`}
                             </Button>
@@ -291,7 +291,7 @@ export default function SearchClient({ q }: { q: string }) {
                       />
                     ))}
                     {activeChips.length > 0 && (
-                      <Button onClick={clearAll} size="small" sx={{ textTransform: "none", color: "text.secondary", fontWeight: 600, minWidth: 0 }}>
+                      <Button onClick={clearAll} size="small" sx={{ color: "text.secondary", fontWeight: 600, minWidth: 0 }}>
                         Clear
                       </Button>
                     )}
@@ -313,9 +313,9 @@ export default function SearchClient({ q }: { q: string }) {
                         </Box>
                         <Box sx={{ p: 1.75, display: "flex", flexDirection: "column", flexGrow: 1 }}>
                           <Typography sx={{ fontWeight: 800, fontSize: "0.9rem", wordBreak: "break-word" }}>{p.partNumber}</Typography>
-                          {p.seriesName && <Typography className="no-capitalize" sx={{ fontSize: "0.78rem", color: "text.secondary", mt: 0.25 }}>{p.seriesName}</Typography>}
+                          {p.seriesName && <Typography sx={{ fontSize: "0.78rem", color: "text.secondary", mt: 0.25 }}>{p.seriesName}</Typography>}
                           {p.specs && (
-                            <Typography className="no-capitalize" sx={{ fontSize: "0.78rem", color: "text.secondary", mt: 0.75, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                            <Typography sx={{ fontSize: "0.78rem", color: "text.secondary", mt: 0.75, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                               {p.specs}
                             </Typography>
                           )}

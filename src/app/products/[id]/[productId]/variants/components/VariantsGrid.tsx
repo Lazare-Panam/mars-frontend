@@ -104,7 +104,6 @@ function PriceBlock({ price, onQuote }: { price?: string; onQuote: () => void })
       }}
       startIcon={<MailOutlinedIcon sx={{ fontSize: 13 }} />}
       sx={{
-        textTransform: "none",
         fontWeight: 700,
         fontSize: "0.72rem",
         color: BRAND,
@@ -147,8 +146,11 @@ export function FeaturedCard({
       href={variantHref(categoryId, productId, variant)}
       sx={{
         display: "flex",
-        gap: 5,
-        p: { xs: 3, md: 5 },
+        // phones: photo on top, details underneath (side by side squeezed the title)
+        flexDirection: { xs: "column", sm: "row" },
+        alignItems: { xs: "stretch", sm: "center" },
+        gap: { xs: 2.5, md: 5 },
+        p: { xs: 2, sm: 3, md: 5 },
         mb: 4,
         mx: "auto",
         maxWidth: 920,
@@ -172,7 +174,7 @@ export function FeaturedCard({
         },
       }}
     >
-      <Box sx={{ position: "relative", flexShrink: 0 }}>
+      <Box sx={{ position: "relative", flexShrink: 0, width: { xs: "100%", sm: "auto" } }}>
         <Chip
           label="Best Price"
           size="small"
@@ -191,7 +193,7 @@ export function FeaturedCard({
         <Box
           sx={{
             width: { xs: "100%", sm: 300 },
-            height: 300,
+            height: { xs: 240, sm: 300 },
             border: "1px solid rgba(0,0,0,0.08)",
             borderRadius: 0,
             bgcolor: "#fafafa",
@@ -218,7 +220,7 @@ export function FeaturedCard({
         sx={{
           flex: 1,
           minWidth: 0,
-          maxWidth: 420,
+          maxWidth: { xs: "100%", sm: 420 },
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -237,7 +239,7 @@ export function FeaturedCard({
           Featured Variant
         </Typography>
         <Typography
-          sx={{ fontSize: "1.5rem", fontWeight: 800, mb: 2, lineHeight: 1.3 }}
+          sx={{ fontSize: { xs: "1.2rem", sm: "1.5rem" }, fontWeight: 800, mb: 2, lineHeight: 1.3 }}
         >
           {buildTitle(productName, variant)}
         </Typography>
@@ -314,7 +316,6 @@ export function FeaturedCard({
               )
             }
             sx={{
-              textTransform: "none",
               fontWeight: 700,
               fontSize: "0.9rem",
               borderRadius: 0,
@@ -461,7 +462,6 @@ export function GridCard({
               )
             }
             sx={{
-              textTransform: "none",
               fontWeight: 700,
               fontSize: "0.72rem",
               borderRadius: 0,
@@ -578,7 +578,6 @@ export default function VariantsGrid({
             }}
             size="small"
             sx={{
-              textTransform: "none",
               fontWeight: sortKey === opt.key ? 800 : 500,
               fontSize: "0.8rem",
               color: sortKey === opt.key ? BRAND : "text.secondary",

@@ -94,7 +94,6 @@ const storyText = {
   fontSize: { xs: "1rem", md: "1.08rem" },
   lineHeight: 1.9,
   color: KRONOX.text,
-  textTransform: "none",
 } as const;
 
 function PhotoCard({ src, alt, sx }: { src: string; alt: string; sx: object }) {
@@ -195,7 +194,7 @@ export default function AboutUsPage() {
               prices for standard items, datasheets and quotes.
             </Typography>
             <Typography sx={storyText}>
-              That standard starts with Kronox<R /> — our own industrial ball valve range, designed and
+              That standard starts with Kronox<R />{" "}— our own industrial ball valve range, designed and
               manufactured to recognised international standards. We supply genuine Kronox valves from
               UK stock with full documentation and a manufacturer&apos;s warranty.
             </Typography>
@@ -284,7 +283,7 @@ export default function AboutUsPage() {
             </Typography>
             <Typography sx={{ ...storyText, maxWidth: 680, mx: "auto" }}>
               Kronox<R /> is our own industrial ball valve range, designed and manufactured to recognised
-              international standards. When you buy Kronox<R /> from us you get genuine Kronox valves from
+              international standards. When you buy Kronox<R />{" "}from us you get genuine Kronox valves from
               UK stock with full documentation and a manufacturer&apos;s warranty. For help choosing a
               series,{" "}
               <Link href="/contact" style={{ color: KRONOX.red, fontWeight: 700 }}>

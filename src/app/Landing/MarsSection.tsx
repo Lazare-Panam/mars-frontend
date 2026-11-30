@@ -94,7 +94,7 @@ export default function MarsSection() {
 
             <Typography
               component="h2"
-              className="no-capitalize"
+             
               sx={{
                 fontWeight: 800,
                 fontSize: { xs: "2rem", md: "2.75rem" },

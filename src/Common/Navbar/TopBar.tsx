@@ -97,7 +97,7 @@ export default function TopBar() {
           </Box>
           <Box component="a" href={`mailto:${EMAIL}`} sx={linkSx}>
             <EmailOutlinedIcon sx={{ fontSize: 16 }} />
-            {EMAIL}
+            <span className="email">{EMAIL}</span>
           </Box>
         </Box>
 

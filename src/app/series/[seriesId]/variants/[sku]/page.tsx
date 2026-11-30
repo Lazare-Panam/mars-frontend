@@ -174,7 +174,7 @@ export default function SeriesVariantDetailPage({
                   variant="contained"
                   disableElevation
                   startIcon={<MailOutlinedIcon />}
-                  sx={{ textTransform: "none", fontWeight: 800, borderRadius: "8px", bgcolor: BRAND, px: 3, py: 1, "&:hover": { bgcolor: "#B8262C" } }}
+                  sx={{ fontWeight: 800, borderRadius: "8px", bgcolor: BRAND, px: 3, py: 1, "&:hover": { bgcolor: "#B8262C" } }}
                 >
                   Request a Quote
                 </Button>
@@ -182,7 +182,7 @@ export default function SeriesVariantDetailPage({
                   component={NextLink}
                   href={`/series/${seriesId}/variants`}
                   startIcon={<ArrowBackIcon />}
-                  sx={{ textTransform: "none", fontWeight: 700, color: "text.secondary" }}
+                  sx={{ fontWeight: 700, color: "text.secondary" }}
                 >
                   Back to all models
                 </Button>

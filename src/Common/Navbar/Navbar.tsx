@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -55,7 +55,11 @@ const Navbar: React.FC = () => {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
-  const itemCount = useCartStore((s) => s.itemCount());
+  // The cart lives in localStorage, which the server can't see: render the
+  // empty cart until mounted so server and browser HTML match (no hydration error).
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const storeCount = useCartStore((s) => s.itemCount());
+  const itemCount = mounted ? storeCount : 0;
 
   // Logged in → "My Account" (saved cart); otherwise "Register".
   const loggedIn = useIsLoggedIn();
@@ -295,7 +299,8 @@ const Navbar: React.FC = () => {
     );
   };
 
-  const subtotal = useCartStore((s) => s.subtotal());
+  const storeSubtotal = useCartStore((s) => s.subtotal());
+  const subtotal = mounted ? storeSubtotal : 0;
 
   // Desktop account: a labelled box when signed out, the initials circle
   // (with its menu) when signed in.
@@ -550,7 +555,6 @@ const Navbar: React.FC = () => {
                         fontSize: "0.98rem",
                         fontWeight: 700,
                         letterSpacing: "0.01em",
-                        textTransform: "none",
                         py: 1.6,
                         transition: "color 0.15s ease",
                         isolation: "isolate",
@@ -939,6 +943,83 @@ const Navbar: React.FC = () => {
               )}
             </Box>
           ))}
+        </Box>
+
+        {/* Shop, Contact and Apply For Credit: the desktop header buttons */}
+        <Box sx={{ px: 3, py: 3, display: "grid", gap: 1.5 }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.5 }}>
+            <Box
+              component={Link}
+              href="/shop"
+              onClick={() => setMobileOpen(false)}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 1,
+                py: 1.4,
+                bgcolor: "primary.main",
+                color: "#fff",
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                fontSize: "0.9rem",
+                transform: "skewX(-12deg)",
+                boxShadow: "0 8px 20px rgba(224,57,62,0.25)",
+                "& > *": { transform: "skewX(12deg)" },
+              }}
+            >
+              <StorefrontOutlinedIcon sx={{ fontSize: 19 }} />
+              <span>Shop</span>
+            </Box>
+            <Box
+              component={Link}
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                py: 1.4,
+                border: "1.5px solid",
+                borderColor: "primary.main",
+                color: "primary.main",
+                bgcolor: "#fff",
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                fontSize: "0.9rem",
+                transform: "skewX(-12deg)",
+                "& > *": { transform: "skewX(12deg)" },
+              }}
+            >
+              <span>Contact</span>
+            </Box>
+          </Box>
+          <Box
+            component={Link}
+            href="/credit-application"
+            onClick={() => setMobileOpen(false)}
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 1,
+              py: 1.2,
+              color: INK,
+              fontWeight: 700,
+              textDecoration: "none",
+              fontSize: "0.95rem",
+              border: `1px solid ${LINE}`,
+              bgcolor: "#fff",
+              "&:hover": { color: "primary.main" },
+            }}
+          >
+            <CreditCardOutlinedIcon sx={{ fontSize: 19, color: "primary.main" }} />
+            Apply For Credit
+          </Box>
         </Box>
       </Drawer>
     </>

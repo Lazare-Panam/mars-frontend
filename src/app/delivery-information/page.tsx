@@ -198,7 +198,6 @@ const DeliveryReturnsPage = () => {
               },
               "& .MuiTab-root": {
                 fontWeight: 700,
-                textTransform: "none",
                 fontSize: "1rem",
                 color: "text.secondary",
                 "&.Mui-selected": { color: "text.primary" },

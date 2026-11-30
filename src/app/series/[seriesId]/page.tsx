@@ -408,7 +408,7 @@ export default function SeriesConfiguratorPage({
                     variant="contained"
                     disableElevation
                     endIcon={<ArrowForwardIcon />}
-                    sx={{ textTransform: "none", fontWeight: 800, borderRadius: "999px", bgcolor: BRAND, py: 1.4, "&:hover": { bgcolor: "#B8262C" } }}
+                    sx={{ fontWeight: 800, borderRadius: "999px", bgcolor: BRAND, py: 1.4, "&:hover": { bgcolor: "#B8262C" } }}
                   >
                     Request a Quote
                   </Button>
@@ -416,7 +416,7 @@ export default function SeriesConfiguratorPage({
                     component={NextLink}
                     href={`/series/${seriesId}/variants`}
                     variant="outlined"
-                    sx={{ textTransform: "none", fontWeight: 700, borderRadius: "999px", py: 1.4, borderColor: "rgba(58,61,66,0.2)", color: "text.primary", bgcolor: "#fff", "&:hover": { borderColor: BRAND, bgcolor: "#fff" } }}
+                    sx={{ fontWeight: 700, borderRadius: "999px", py: 1.4, borderColor: "rgba(58,61,66,0.2)", color: "text.primary", bgcolor: "#fff", "&:hover": { borderColor: BRAND, bgcolor: "#fff" } }}
                   >
                     View all {config.totalCount} models
                   </Button>
