@@ -94,8 +94,11 @@ const Navbar: React.FC = () => {
   const categoryOpen = useCategoryMenu((s) => s.open);
   const openCategory = useCategoryMenu((s) => s.openItem);
   const scheduleCategoryClose = useCategoryMenu((s) => s.scheduleClose);
-  const closeCategory = useCategoryMenu((s) => s.close);
-  const openProducts = () => openCategory(CATEGORY_BAR[0].label);
+  const keepCategoryOpen = useCategoryMenu((s) => s.keepOpen);
+  // Hovering Products opens the first category, or keeps whichever one is
+  // already open (coming back up from the bar shouldn't reset it).
+  const openProducts = () =>
+    categoryOpen === null ? openCategory(CATEGORY_BAR[0].label) : keepCategoryOpen();
   // Touch screens have no hover: the first tap on Products shows the bar,
   // a second tap follows the link. Recorded at pointerdown, before the
   // hover/focus events a tap also fires.
@@ -518,9 +521,13 @@ const Navbar: React.FC = () => {
                           ? { display: { md: "none", lg: "block" } }
                           : undefined
                     }
-                    // Other header links close the products dropdown.
+                    // Other header links close the products dropdown, after the
+                    // same short delay, so the pointer can cross them on its way
+                    // down to the category bar.
                     onMouseEnter={() =>
-                      item.megaMenu ? openProducts() : closeCategory()
+                      item.megaMenu
+                        ? openProducts()
+                        : categoryOpen !== null && scheduleCategoryClose()
                     }
                     onFocus={() => item.megaMenu && openProducts()}
                   >

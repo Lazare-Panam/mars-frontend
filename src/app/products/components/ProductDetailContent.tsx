@@ -23,7 +23,7 @@ interface Props {
 }
 
 export default function ProductDetailContent({ id }: Props) {
-  const { data, isLoading, isError } = useProductDetail(id);
+  const { data, isLoading } = useProductDetail(id);
 
   if (isLoading) {
     return (
@@ -40,7 +40,7 @@ export default function ProductDetailContent({ id }: Props) {
     );
   }
 
-  if (isError || !data) {
+  if (!data) {
     return (
       <Box
         sx={{

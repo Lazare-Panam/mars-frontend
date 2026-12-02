@@ -235,11 +235,11 @@ export const LEFT_NAV: NavItem[] = [
               },
               {
                 label: "3-Piece Ball Valve",
-                href: "/products/metal-seated-ball-valves/3-piece",
+                href: "/products/metal-seated-ball-valves/metal-seated-three-piece-ball-valve",
               },
               {
                 label: "Flanged Ball Valve",
-                href: "/products/metal-seated-ball-valves/flanged",
+                href: "/products/metal-seated-ball-valves/metal-seated-flanged-ball-valve",
               },
             ],
           },

@@ -21,7 +21,7 @@ export default function ProductVariantsPage({
   params: Promise<{ id: string; productId: string }>;
 }) {
   const { id, productId } = use(params);
-  const { data, isLoading, isError } = useProductVariants(id);
+  const { data, isLoading } = useProductVariants(id);
   const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>(
     {},
   );
@@ -73,7 +73,7 @@ export default function ProductVariantsPage({
     );
   }
 
-  if (isError || !data) {
+  if (!data) {
     return (
       <Box
         sx={{

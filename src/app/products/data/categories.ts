@@ -78,7 +78,7 @@ export const SERIES = [
     description:
       "3-piece high performance direct mount ball valves with full port and a wide range of end connections.",
     image:
-      "https://pblol2.blob.core.windows.net/kronox/products/High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+      "https://pblol2.blob.core.windows.net/kronox/products/High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2",
     href: "/series/8",
     pricesHref: "/series/8/variants",
   },

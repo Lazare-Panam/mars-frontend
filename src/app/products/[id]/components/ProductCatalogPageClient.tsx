@@ -29,7 +29,7 @@ const ctaHref = (link: string) => (link === "/enquiry" ? "/contact#enquiry" : li
 
 export default function ProductCatalogPageClient({ id }: { id: string }) {
   const theme = useTheme();
-  const { data, isLoading, isError } = useProductCatalog(id);
+  const { data, isLoading } = useProductCatalog(id);
 
   if (isLoading) {
     return (
@@ -46,7 +46,7 @@ export default function ProductCatalogPageClient({ id }: { id: string }) {
     );
   }
 
-  if (isError || !data) {
+  if (!data) {
     return (
       <Box
         sx={{

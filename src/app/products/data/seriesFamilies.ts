@@ -140,7 +140,7 @@ export const SERIES_FAMILIES: SeriesFamily[] = [
     kind: "3-piece",
     intro: "High performance three-piece ball valves with direct-mount, fire-safe and SIL 3 series.",
     series: [
-      { name: "KX-77, SIL3", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png", href: "/series/8", specs: [["Design", "3-piece high performance ball valve"], ["Port", "Full port"], ["Size", "1/4\" \u2013 4\""], ["Pressure", "1000 PSI"], ["Body", "CF8M / WCB"], ["Seats", "PTFE / RTFE"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged"]], action: "configure" },
+      { name: "KX-77, SIL3", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2", href: "/series/8", specs: [["Design", "3-piece high performance ball valve"], ["Port", "Full port"], ["Size", "1/4\" \u2013 4\""], ["Pressure", "1000 PSI"], ["Body", "CF8M / WCB"], ["Seats", "PTFE / RTFE"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged"]], action: "configure" },
       { name: "KX-83, SIL3", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png", href: "/series/12", specs: [["Design", "3-piece fire safe ball valve"], ["Port", "Full port / Reduced port"], ["Size", "1/4\" \u2013 2\""], ["Pressure", "2000 PSI"], ["Body", "CF8M / WCB"], ["Seats", "PTFE / RTFE"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged"], ["Fire safe", "API 607, 7th Edition"]], action: "configure" },
       { name: "KX-88, SIL3", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-88.png", href: "/series/13", specs: [["Design", "3-piece fire safe metal seated ball valve"], ["Port", "Full port / Reduced port"], ["Size", "1/4\" \u2013 4\""], ["Pressure", "2000 PSI"], ["Body", "CF8M / WCB"], ["Seats", "PTFE / RTFE"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged"], ["Fire safe", "API 607, 7th Edition"]], action: "configure" },
       { name: "KX-F86A, 7500PSI", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-f86a.jpg", href: "/series/41", specs: [["Design", "3-piece fire safe ball valve"], ["Port", "Full port"], ["Size", "1/4\" \u2013 2\""], ["Pressure", "7500 PSI"], ["Body", "CF8M / WCB"], ["Seats", "Delrin / Peek"], ["Ends", "Threaded, Butt weld, Socket weld"]], action: "configure" },
@@ -163,7 +163,7 @@ export const SERIES_FAMILIES: SeriesFamily[] = [
     kind: "V-port",
     intro: "Ball valves with a 30°, 60° or 90° V-port ball for flow control, in 3-piece, flanged, uni-body and wafer designs.",
     series: [
-      { name: "KX-77V", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png", specs: [["Design", "3-piece high performance ball valve"], ["Port", "Full port"], ["Size", "1/4\" – 4\""], ["Pressure", "1000 PSI"], ["Body", "CF8M/ WCB"], ["Seats", "PTFE/RTFE (others on request)"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged, Extended BW, ISO orbital welding"]], href: "/products/v-port-ball-valves/v-port-ball-valves/variants/series-77v", action: "view" },
+      { name: "KX-77V", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2", specs: [["Design", "3-piece high performance ball valve"], ["Port", "Full port"], ["Size", "1/4\" – 4\""], ["Pressure", "1000 PSI"], ["Body", "CF8M/ WCB"], ["Seats", "PTFE/RTFE (others on request)"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged, Extended BW, ISO orbital welding"]], href: "/products/v-port-ball-valves/v-port-ball-valves/variants/series-77v", action: "view" },
       { name: "KX-83V", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png", specs: [["Design", "3-piece fire safe ball valve"], ["Port", "Full & Reduced port"], ["Size", "1/4\" – 2\""], ["Pressure", "2000 PSI"], ["Body", "CF8M/ WCB"], ["Seats", "PTFE/RTFE (others on request)"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged, Extended BW, ISO orbital welding"], ["Fire safe", "API 607, 7th Edition"]], href: "/products/v-port-ball-valves/v-port-ball-valves/variants/series-83v", action: "view" },
       { name: "KX-88V", image: KX_IMG + "High%20Performance%203-Piece%20Ball%20Valves/series-88.png", specs: [["Design", "3-piece fire safe ball valve"], ["Port", "Full & Reduced port"], ["Size", "1/4\" – 4\""], ["Pressure", "2000 PSI"], ["Body", "CF8M/ WCB"], ["Seats", "PTFE/RTFE (others on request)"], ["Ends", "Threaded, Butt weld, Socket weld, Flanged, Extended BW, ISO orbital welding"], ["Fire safe", "API 607, 7th Edition"]], href: "/products/v-port-ball-valves/v-port-ball-valves/variants/series-88v", action: "view" },
       { name: "KX-90V", image: KX_IMG + "Fire%20Safe%20Ball%20Valves/series-90.png", specs: [["Design", "2-piece fire safe flanged ball valve"], ["Port", "Full port"], ["Size", "1/2\" – 4\""], ["Pressure", "ANSI Class 150/300, PN16/40, JIS 5K"], ["Body", "CF8M/ WCB/ Special Alloy based on request"], ["Seats", "PTFE/RTFE (others on request)"], ["Fire safe", "API 607, 7th Edition"]], href: "/products/v-port-ball-valves/v-port-ball-valves/variants/series-90v", action: "view" },
@@ -298,7 +298,6 @@ SERIES_FAMILIES.push({
 // uni-body design is our SQL KX-91D (/series/45); the other five still
 // link to their legacy sub-pages until each gets its own SQL series. Tile
 // photos live on a different blob path than the mars-series-images base.
-const FLG = "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/flanged/";
 const FL = "/products/flanged-ball-valves";
 
 SERIES_FAMILIES.push({
@@ -313,7 +312,7 @@ SERIES_FAMILIES.push({
       series: [
         {
           name: "Metal Seated · High Pressure",
-          image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/metal-seated/high-pressure/series-F306.jpg",
+          image: KX_IMG + "Metal%20Seated%20Ball%20Valves/series-f306.jpg",
           specs: [
             ["Design", "3-piece metal seated ball valve"],
             ["Port", "Full port"],
@@ -345,7 +344,7 @@ SERIES_FAMILIES.push({
   series: [
     {
       name: "Uni Flanged",
-      image: FLG + "uni.png",
+      image: KX_IMG + "Flanged%20Ball%20Valves/uni-actuated.png",
       specs: [
         ["Series", "KX-91D"],
         ["Design", "Uni-body flanged ball valve"],
@@ -360,7 +359,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "Economical 2-Piece Flanged",
-      image: FLG + "eco.gif",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-93.png",
       specs: [
         ["Series", "KX-93, KX-94D"],
         ["Design", "2-piece economical flanged ball valve"],
@@ -375,7 +374,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "High Performance 2-Piece Flanged",
-      image: FLG + "hp-flanged.png",
+      image: KX_IMG + "Fire%20Safe%20Ball%20Valves/series-90.png",
       specs: [
         ["Series", "KX-90, KX-90D"],
         ["Design", "High performance 2-piece flanged ball valve"],
@@ -390,7 +389,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "Wafer Type Flanged",
-      image: FLG + "water-type.png",
+      image: KX_IMG + "By%20Series/series-99.png",
       specs: [
         ["Series", "KX-99, KX-F98A, KX-F98"],
         ["Design", "Wafer type flanged ball valve"],
@@ -405,7 +404,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "3-Piece Flanged",
-      image: FLG + "3-piece.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-f85.jpg",
       specs: [
         ["Series", "KX-F85, KX-F88, KX-F89"],
         ["Design", "3-piece flanged ball valve, high pressure"],
@@ -420,7 +419,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "Steam Jacketed Flanged",
-      image: FLG + "series-90j.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-90j.jpg",
       specs: [
         ["Series", "KX-90J, KX-90DJ"],
         ["Design", "2-piece steam jacketed flanged ball valve"],
@@ -447,7 +446,7 @@ SERIES_FAMILIES.push({
   series: [
     {
       name: "KX-91D",
-      image: FLG + "uni.png",
+      image: KX_IMG + "Flanged%20Ball%20Valves/uni-actuated.png",
       specs: flangedSpecs('1/2" – 6"', "ANSI Class 150/300", "Reduced port", "Uni-body flanged"),
       href: "/series/45",
       action: "configure" as const,
@@ -467,7 +466,7 @@ SERIES_FAMILIES.push({
   series: [
     {
       name: "KX-93",
-      image: FLG + "eco.gif",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-93.png",
       specs: [
         ["Design", "2-piece economical flanged ball valve"],
         ["Port", "Full port"],
@@ -481,7 +480,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-94D",
-      image: FLG + "series94d.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-94d.jpg",
       specs: [
         ["Design", "2-piece economical flanged ball valve, Direct Mount"],
         ["Port", "Full port"],
@@ -550,7 +549,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-F98A, ISO 15848-1",
-      image: FLG + "series-98fa.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-98fa.jpg",
       specs: [
         ["Design", "Wafer type ball valve"],
         ["Port", "Full port"],
@@ -565,7 +564,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-F98, Fire Safe",
-      image: FLG + "series-98.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-98.jpg",
       specs: [
         ["Design", "Wafer type Direct Mount ball valve"],
         ["Port", "Full port"],
@@ -593,7 +592,7 @@ SERIES_FAMILIES.push({
   series: [
     {
       name: "KX-F85",
-      image: FLG + "3-piece.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-f85.jpg",
       specs: [
         ["Design", "3-piece flanged ball valve, high pressure"],
         ["Port", "Full port"],
@@ -607,7 +606,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-F88, Fire Safe",
-      image: FLG + "series-f88.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-f88.jpg",
       specs: [
         ["Design", "3-piece Direct Mount flanged ball valve"],
         ["Port", "Full port"],
@@ -622,7 +621,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-F89, Fire Safe",
-      image: FLG + "series-f89.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-f89.jpg",
       specs: [
         ["Design", "3-piece Direct Mount flanged ball valve"],
         ["Port", "Full port"],
@@ -649,7 +648,7 @@ SERIES_FAMILIES.push({
   series: [
     {
       name: "KX-90J",
-      image: FLG + "series-90j.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-90j.jpg",
       specs: [
         ["Design", "2-piece steam jacketed flanged ball valve"],
         ["Port", "Full port"],
@@ -663,7 +662,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-90DJ",
-      image: FLG + "series-90dj.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-90dj.jpg",
       specs: [
         ["Design", "2-piece steam jacketed flanged ball valve"],
         ["Port", "Full port"],
@@ -677,7 +676,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-91DJ",
-      image: FLG + "series-91dj.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-91dj.jpg",
       specs: [
         ["Design", "Uni-body steam jacketed flanged ball valve"],
         ["Port", "Reduced port"],
@@ -691,7 +690,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-99J",
-      image: FLG + "series-99j.jpg",
+      image: KX_IMG + "Flanged%20Ball%20Valves/series-99j.jpg",
       specs: [
         ["Design", "Wafer type steam jacketed compact ball valve"],
         ["Port", "Full port"],
@@ -912,7 +911,7 @@ SERIES_FAMILIES.push({
 // the manufacturer: High Pressure, Multi-port, 3-piece, Flanged. Starting with
 // High Pressure (KX-F306); others get added as we go.
 const MS = "/products/metal-seated-ball-valves";
-const MS_HP_IMG = "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/metal-seated/high-pressure/series-F306.jpg";
+const MS_HP_IMG = KX_IMG + "Metal%20Seated%20Ball%20Valves/series-f306.jpg";
 const MS_MP_IMG = "https://pblol2.blob.core.windows.net/kronox/products/3-4-5-Way%20Ball%20Valves/series-30m.jpg";
 
 SERIES_FAMILIES.push({
@@ -964,7 +963,7 @@ SERIES_FAMILIES.push({
   series: [
     {
       name: "Series FM-30",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/metal-seated/multi-port/FM-30.jpg",
+      image: KX_IMG + "Metal%20Seated%20Ball%20Valves/series-fm-30.jpg",
       specs: [
         ["Design", "3-way / 4-way metal seated multi-port ball valve"],
         ["Port", "Full & Reduced port"],
@@ -1041,7 +1040,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "KX-F306M, 3000PSI",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/metal-seated/high-pressure/f306.jpg",
+      image: KX_IMG + "Metal%20Seated%20Ball%20Valves/series-f306m.jpg",
       specs: [
         ["Design", "3-piece Direct Mount metal seated ball valve"],
         ["Port", "Full port"],
@@ -1057,7 +1056,7 @@ SERIES_FAMILIES.push({
     },
     {
       name: "Series FM-10",
-      image: "https://pblol2.blob.core.windows.net/mars-valves/ball-valves/metal-seated/high-pressure/series-fm-10.jpg",
+      image: KX_IMG + "Metal%20Seated%20Ball%20Valves/series-fm-10.jpg",
       specs: [
         ["Design", "3-piece metal seated ball valve"],
         ["Port", "Full & Reduced port"],

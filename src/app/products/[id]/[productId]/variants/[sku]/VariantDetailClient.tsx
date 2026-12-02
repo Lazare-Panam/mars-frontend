@@ -48,7 +48,7 @@ export default function VariantDetailClient({
   productId: string;
   sku: string;
 }) {
-  const { data, isLoading, isError } = useProductVariants(productId);
+  const { data, isLoading } = useProductVariants(productId);
   const addToCart = useCartStore((s) => s.addToCart);
   const setQuote = useQuoteStore((s) => s.setRequest);
   const [adding, setAdding] = useState(false);
@@ -82,7 +82,7 @@ export default function VariantDetailClient({
     );
   }
 
-  if (isError || !data || !variant) {
+  if (!data || !variant) {
     return (
       <Box sx={{ display: "flex", flexDirection: "column", gap: 2, justifyContent: "center", alignItems: "center", minHeight: "60vh" }}>
         <Typography sx={{ color: "text.secondary" }}>Variant not found.</Typography>

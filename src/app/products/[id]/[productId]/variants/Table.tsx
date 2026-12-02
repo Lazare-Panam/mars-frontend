@@ -32,7 +32,7 @@ export default function ProductVariantsPage({
   params: Promise<{ id: string; productId: string }>;
 }) {
   const { id, productId } = use(params);
-  const { data, isLoading, isError } = useProductVariants(productId);
+  const { data, isLoading } = useProductVariants(productId);
 
   const router = useRouter();
   const pathname = usePathname();
@@ -153,7 +153,7 @@ export default function ProductVariantsPage({
     );
   }
 
-  if (isError || !data) {
+  if (!data) {
     return (
       <Box
         sx={{

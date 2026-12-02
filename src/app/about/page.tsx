@@ -21,7 +21,7 @@ const SERIF = "Georgia, 'Times New Roman', serif";
 // Hero collage: three genuine (rebranded) Kronox photos.
 const HERO_PHOTOS = [
   { src: KX + "One-piece-ball-valves/series-10-10.png", alt: "Kronox KX-10-10 one-piece ball valve" },
-  { src: KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png", alt: "Kronox KX-77 three-piece ball valve" },
+  { src: KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2", alt: "Kronox KX-77 three-piece ball valve" },
   { src: KX + "Fire%20Safe%20Ball%20Valves/series-90.png", alt: "Kronox KX-90 fire-safe flanged ball valve" },
 ];
 

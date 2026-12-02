@@ -125,21 +125,21 @@ const REBRANDED: Record<string, string> = {
   "ball-valves/meta-seat/3-p.jpg":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png",
   "ball-valves/series-77.png":
-    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2",
   "ball-valves/series-83.png":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png",
   "ball-valves/series-88.png":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-88.png",
   "ball-valves/three-piece/hp-3.png":
-    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2",
   "ball-valves/three-piece/series-77.png":
-    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2",
   "ball-valves/three-piece/series-83.png":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png",
   "ball-valves/three-piece/series-88.png":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-88.png",
   "ball-valves/v-port/77v.png":
-    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2",
   "ball-valves/v-port/83v.png":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png",
   "ball-valves/v-port/88v.png":
@@ -147,7 +147,7 @@ const REBRANDED: Record<string, string> = {
   "mars series images/high-performance-three-piece-ball-valve/series-f86a.jpg":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-f86a.jpg",
   "mars series images/high-performance-three-piece-ball-valve/series-77.png":
-    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2",
   "mars series images/high-performance-three-piece-ball-valve/series-83.png":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png",
   "mars series images/high-performance-three-piece-ball-valve/series-88.png":
@@ -199,7 +199,7 @@ const REBRANDED: Record<string, string> = {
   "ball-valves/v-port/91dv.png":
     KX + "Fire%20Safe%20Ball%20Valves/series-91d.png",
   "mars series images/v-port-ball-valves/series-77v.png":
-    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png",
+    KX + "High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2",
   "mars series images/v-port-ball-valves/series-83v.png":
     KX + "High%20Performance%203-Piece%20Ball%20Valves/series-83.png",
   "mars series images/v-port-ball-valves/series-88v.png":
@@ -268,6 +268,43 @@ const REBRANDED: Record<string, string> = {
   // same photo as KX-83D
   "ball-valves/multi-port-valve/diverter.png":
     KX + "Diverter%20Ball%20Valves/series-83d.png",
+  // Flanged and metal-seated batch (Dec 2026)
+  "ball-valves/flanged/uni.png":
+    KX + "Flanged%20Ball%20Valves/uni-actuated.png",
+  "ball-valves/flanged/eco.gif":
+    KX + "Flanged%20Ball%20Valves/series-93.png",
+  "ball-valves/flanged/3-piece.jpg":
+    KX + "Flanged%20Ball%20Valves/series-f85.jpg",
+  "ball-valves/flanged/series94d.jpg":
+    KX + "Flanged%20Ball%20Valves/series-94d.jpg",
+  "ball-valves/flanged/series-90j.jpg":
+    KX + "Flanged%20Ball%20Valves/series-90j.jpg",
+  "ball-valves/flanged/series-90dj.jpg":
+    KX + "Flanged%20Ball%20Valves/series-90dj.jpg",
+  "ball-valves/flanged/series-91dj.jpg":
+    KX + "Flanged%20Ball%20Valves/series-91dj.jpg",
+  "ball-valves/flanged/series-99j.jpg":
+    KX + "Flanged%20Ball%20Valves/series-99j.jpg",
+  "ball-valves/flanged/series-98fa.jpg":
+    KX + "Flanged%20Ball%20Valves/series-98fa.jpg",
+  "ball-valves/flanged/series-98.jpg":
+    KX + "Flanged%20Ball%20Valves/series-98.jpg",
+  "ball-valves/flanged/series-f88.jpg":
+    KX + "Flanged%20Ball%20Valves/series-f88.jpg",
+  "ball-valves/flanged/series-f89.jpg":
+    KX + "Flanged%20Ball%20Valves/series-f89.jpg",
+  "mars series images/steam-jacketed-flanged-ball-valve/series-90j.jpg":
+    KX + "Flanged%20Ball%20Valves/series-90j.jpg",
+  "ball-valves/metal-seated/high-pressure/series-F306.jpg":
+    KX + "Metal%20Seated%20Ball%20Valves/series-f306.jpg",
+  "ball-valves/metal-seated/high-pressure/f306.jpg":
+    KX + "Metal%20Seated%20Ball%20Valves/series-f306m.jpg",
+  "ball-valves/metal-seated/multi-port/FM-30.jpg":
+    KX + "Metal%20Seated%20Ball%20Valves/series-fm-30.jpg",
+  "ball-valves/metal-seated/high-pressure/series-fm-10.jpg":
+    KX + "Metal%20Seated%20Ball%20Valves/series-fm-10.jpg",
+  "ball-valves/meta-seat/hp.jpg":
+    KX + "Metal%20Seated%20Ball%20Valves/series-f306.jpg",
 };
 
 /** Returns the rebranded Kronox photo for an old MARS-era image URL, or the

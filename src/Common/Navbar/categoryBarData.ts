@@ -123,8 +123,8 @@ export const CATEGORY_BAR: CategoryBarItem[] = [
         links: [
           { label: "High Pressure Ball Valve", href: `${P}/metal-seated-ball-valves/high-pressure` },
           { label: "Multi-Port Ball Valve", href: `${P}/metal-seated-ball-valves/multi-port` },
-          { label: "3-Piece Ball Valve", href: `${P}/metal-seated-ball-valves/3-piece` },
-          { label: "Flanged Ball Valve", href: `${P}/metal-seated-ball-valves/flanged` },
+          { label: "3-Piece Ball Valve", href: `${P}/metal-seated-ball-valves/metal-seated-three-piece-ball-valve` },
+          { label: "Flanged Ball Valve", href: `${P}/metal-seated-ball-valves/metal-seated-flanged-ball-valve` },
         ],
       },
     ],

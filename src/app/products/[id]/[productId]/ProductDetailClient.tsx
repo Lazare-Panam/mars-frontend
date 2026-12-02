@@ -29,7 +29,7 @@ export default function ProductDetailClient({
   id: string;
   productId: string;
 }) {
-  const { data, isLoading, isError } = useProductDetail(productId);
+  const { data, isLoading } = useProductDetail(productId);
 
   if (isLoading) {
     return (
@@ -46,7 +46,7 @@ export default function ProductDetailClient({
     );
   }
 
-  if (isError || !data) {
+  if (!data) {
     return (
       <Box
         sx={{

@@ -284,7 +284,7 @@ export const blogs: BlogData[] = [
         heading: null,
         body: `Kronox Valves is expanding its international distribution network and is looking to work with established distributors across the industrial flow-control sector.\n\nWith a comprehensive range of ball valves engineered for demanding applications, Kronox Valves supports industries including oil and gas, chemical processing, petrochemical, power generation, marine, water treatment and general industrial services.\n\nThe product range includes floating and trunnion-mounted ball valves, fire-safe valves, metal-seated designs, automated valve solutions and specialist configurations for high-pressure, high-temperature and abrasive operating conditions.`,
         image:
-          "https://pblol2.blob.core.windows.net/kronox/news/blog-product-photos/eco-3.jpg",
+          "https://pblol2.blob.core.windows.net/kronox/news/eco-3.jpg",
       },
       {
         heading: "Built for Industrial Duty",
@@ -298,7 +298,7 @@ export const blogs: BlogData[] = [
         heading: "Why Partner with Kronox Valves?",
         body: `The Kronox Valves range spans floating and trunnion-mounted designs across the working pressure range, fire-safe certified constructions for hazardous service, metal-seated valves for high-temperature and abrasive media, and automated valve packages with specialist configurations.\n\nDistribution partners can benefit from:\n\n• A broad portfolio of industrial ball valve solutions.\n• Products manufactured to recognised international standards.\n• Full technical documentation and product certification.\n• Engineering and application support.\n• Solutions for both standard and demanding operating conditions.\n• Opportunities to expand within established and developing industrial markets.`,
         image:
-          "https://pblol2.blob.core.windows.net/kronox/news/blog-product-photos/hp-3.png",
+          "https://pblol2.blob.core.windows.net/kronox/news/hp-3.png",
       },
       {
         heading: "Engineered for Safety. Built to Perform.",
@@ -405,7 +405,7 @@ export const blogs: BlogData[] = [
         heading: null,
         body: `Actuated ball valves combine a shut-off ball valve with a powered actuator so you can open, close, or modulate flow automatically. They are used where access is difficult, cycles are frequent, or safety requires remote control.\n\nThis guide keeps it practical. You will find clear definitions, how the assemblies work, when to choose electric vs pneumatic, why ISO 5211 direct-mount matters, and how to size and specify with confidence, including certification and documentation points that keep projects compliant.\n\nKronox Valves supplies genuine Kronox actuated packages with full traceability and support. If your application is hazardous or regulated, that combination of product integrity and documentation is often the difference between approval and delay.`,
         image:
-          "https://pblol2.blob.core.windows.net/kronox/news/blog-product-photos/eco-3.jpg",
+          "https://pblol2.blob.core.windows.net/kronox/news/eco-3.jpg",
       },
       {
         heading: "What an actuated ball valve is",
@@ -423,13 +423,13 @@ export const blogs: BlogData[] = [
         heading: "Why ISO 5211 direct-mount matters",
         body: `ISO 5211 defines a standardised actuator mounting pad and drive interface. Direct-mount designs, such as the Kronox KX-88 three-piece fire-safe valve, allow the actuator to mount straight onto the valve without a separate bracket and keyed coupling. Benefits include:\n\n• Better alignment and reduced side loading.\n• Less backlash and more accurate travel.\n• Fewer parts to loosen, maintain, or corrode.\n• Quicker assembly and fewer pinch points.\n\nIn practice, direct-mount cuts mechanical play that can show up as deadband in modulating control and can reduce maintenance on high-cycle services.`,
         image:
-          "https://pblol2.blob.core.windows.net/kronox/news/blog-product-photos/hp-flanged.png",
+          "https://pblol2.blob.core.windows.net/kronox/news/hp-flanged.png",
       },
       {
         heading: "Selection criteria that prevent problems later",
         body: `Confirm the valve build first, then the actuator.\n\n• Torque — use manufacturer break-away and running torque data for the exact media, pressure, temperature, and seat material. Apply a safety factor that matches your duty and standards, with extra margin for sticky or particulate service.\n• Fail-safe position — define fail-closed or fail-open early, based on process risk. Pneumatic spring-return is the most straightforward method; validate the spring size against worst-case torque.\n• Duty cycle and control mode — high cycle counts favour pneumatic. Electric actuators must be rated for the commanded duty cycle, especially on modulating service; check starts per hour and ambient conditions.\n• Environment — specify enclosure (IP/NEMA), temperature range, vibration, and corrosion resistance. Consider PFA-lined or corrosion-resistant valves where media demands it, and a cryogenic ball valve with extended bonnet for cryogenic service.\n• Certification — for fire exposure risk, specify an API 607 and ISO 10497 compliant fire-safe ball valve, and confirm the exact series and test reports align with your approval needs.\n• Documentation and traceability — require serialised build records, material test reports, pressure test certificates, and actuator wiring or pneumatic schematics to speed site acceptance and audits.\n• Valve form and porting — full bore for minimal pressure drop, V-port for control, three-way or multi-port valve for mixing and diversion, flanged or threaded ends to match piping.\n• Accessories — solenoid valves, limit switch boxes, and a digital valve positioner for closed-loop control. Ensure brackets and couplings are ISO 5211 matched when direct mount is not used.\n\nFor engineered packages, Kronox direct-mount KX-88 with a pneumatic valve actuator or electric valve actuators provides a compact, aligned build with API 607 and ISO 10497 fire compliance on the valve body where specified.`,
         image:
-          "https://pblol2.blob.core.windows.net/kronox/news/blog-product-photos/3-way-multi.jpg",
+          "https://pblol2.blob.core.windows.net/kronox/news/3-way-multi.jpg",
       },
       {
         heading: "What size actuator do you need",

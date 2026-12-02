@@ -118,6 +118,18 @@ export default async function ProductDetailPage({ params }: Props) {
   ]);
   if (!detail) notFound();
 
+  // Related-product cards read the same query, so fetch them here too: they
+  // render straight into the HTML instead of each card spinning while the
+  // browser fetches it (and never resolving where the API's CORS blocks it).
+  await Promise.all(
+    (detail.relatedProducts ?? []).map((rid) =>
+      queryClient.prefetchQuery({
+        queryKey: ["product-detail", rid],
+        queryFn: () => fetchProductDetail(rid),
+      }),
+    ),
+  );
+
   const category = CATEGORIES.find((c) => c.id === id);
   const productLd = {
     "@context": "https://schema.org",

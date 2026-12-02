@@ -73,7 +73,7 @@ export default function SeriesVariantsPage({
     );
   }
 
-  if (isError || !data) {
+  if (!data) {
     return (
       <Box
         sx={{

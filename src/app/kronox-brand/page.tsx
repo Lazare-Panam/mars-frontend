@@ -13,7 +13,7 @@ import CtaBand from "@/Common/CtaBand";
 import { KRONOX, LIGHT_BANNER } from "@/theme/brand";
 
 const HERO_PHOTO =
-  "https://pblol2.blob.core.windows.net/kronox/products/High%20Performance%203-Piece%20Ball%20Valves/series-77.png";
+  "https://pblol2.blob.core.windows.net/kronox/products/High%20Performance%203-Piece%20Ball%20Valves/series-77.png?v=2";
 
 const SERIF = "Georgia, 'Times New Roman', serif";
 const WIDE = 1200;

@@ -29,7 +29,7 @@ export default function CategoryBar() {
   const LINE = theme.palette.divider;
 
   // Open state lives in a shared store so the header's Products link can open it.
-  const { open, openItem, scheduleClose, close } = useCategoryMenu();
+  const { open, openItem, hoverItem, cancelHover, keepOpen, scheduleClose, close } = useCategoryMenu();
   // Recorded at pointerdown, before the hover and focus events a tap also
   // fires, so a click can tell "first tap" from "tap on an open menu".
   const tap = useRef<{ isTouch: boolean; wasOpen: boolean }>({ isTouch: false, wasOpen: false });
@@ -58,7 +58,7 @@ export default function CategoryBar() {
     <Box
       component="nav"
       aria-label="Product categories"
-      onMouseEnter={() => openItem(active.label)}
+      onMouseEnter={keepOpen}
       onMouseLeave={scheduleClose}
       onKeyDown={(e) => e.key === "Escape" && close()}
       sx={{
@@ -98,7 +98,8 @@ export default function CategoryBar() {
                   href={item.href}
                   aria-expanded={isOpen}
                   aria-haspopup="true"
-                  onPointerEnter={(e: React.PointerEvent) => e.pointerType === "mouse" && openItem(item.label)}
+                  onPointerEnter={(e: React.PointerEvent) => e.pointerType === "mouse" && hoverItem(item.label)}
+                  onPointerLeave={cancelHover}
                   onFocus={() => openItem(item.label)}
                   onPointerDown={(e: React.PointerEvent) => handlePointerDown(e, item)}
                   onClick={(e: React.MouseEvent) => handleClick(e, item)}
@@ -141,7 +142,7 @@ export default function CategoryBar() {
       {active && (
         <Container
           maxWidth="lg"
-          onMouseEnter={() => openItem(active.label)}
+          onMouseEnter={() => { cancelHover(); keepOpen(); }}
           sx={{ position: "absolute", top: "100%", left: 0, right: 0, zIndex: 25 }}
         >
           {/* Same box as the Products dropdown (MegaMenuPanel). Single-column
